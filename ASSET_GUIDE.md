@@ -98,3 +98,17 @@ background, no text, no letters, elegant, heirloom couture embroidery
 - [ ] Gold looks like thread, not metal
 - [ ] Next to `icon-rings.webp`, it looks like part of the same set
 - [ ] WebP file is under about 400 KB
+
+## 8. Optional upgrade: a real video for the opening
+
+The live opening is built in code (card flaps → curtains part → names). To match the demo exactly, you can generate a **9:16 video, about 10 seconds long, at 1080×1920** and make it the opening instead:
+
+1. **Start frame:** sage linen gatefold card, closed, with an ivory scalloped label pinned across the centre seam. Leave the label **blank**; the site adds "R&P" on top.
+2. **Middle frame:** the same card opened, showing an embroidered stage. Pearl-trimmed ivory pleated curtains are drawn closed across the top 60%, with an Indian haveli or palace and a rose garden below.
+3. **End frame:** the same stage with the curtains tied back to each side and an empty ivory space in the middle, where the site will place your names.
+4. **Animate it.** Use a tool that animates between frames you give it (Kling, Veo, Runway or Luma), with start → middle, then middle → end. Prompt: *"gatefold card flaps slowly swing open revealing an embroidered stage; then the pearl-trimmed curtains gently part and tie back; locked-off camera, no zoom"*.
+5. **Compress and mute it:**
+   ```bash
+   ffmpeg -i intro.mp4 -an -c:v libx264 -crf 24 -preset slow -movflags +faststart intro-web.mp4
+   ```
+6. Put it in `assets/` and ask Claude to switch the opening to the video. The end frame also becomes the hero background.

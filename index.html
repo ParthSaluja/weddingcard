@@ -60,7 +60,7 @@
   .flap{
     position:absolute;top:0;bottom:0;width:50%;
     transform-style:preserve-3d;backface-visibility:hidden;
-    transition:transform 2.4s cubic-bezier(.55,.05,.25,1), filter 2.4s;
+    transition:transform 3.2s cubic-bezier(.45,.05,.3,1), filter 3.2s;
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23m)' opacity='.25'/%3E%3C/svg%3E"),
@@ -245,8 +245,10 @@
   /* desktop backdrop */
   @media (min-width:600px){ body{background:#e3dccd} }
   @media (prefers-reduced-motion:reduce){
+    /* keep the sequence, but soften it: flaps fade instead of swinging in 3D */
     .reveal{opacity:1;transform:none;transition:none}
-    .flap,.curtain{transition-duration:.01s}
+    .flap{transition:opacity 1.4s ease}
+    .cover.open .flap.left,.cover.open .flap.right{transform:none;opacity:0;filter:none}
     .tap,.scroll-hint{animation:none}
   }
 </style>
@@ -481,12 +483,12 @@ const cover = document.getElementById("cover"), stage = document.getElementById(
 let opened = false;
 function openInvite(instant){
   if (opened) return; opened = true;
-  const reduce = instant || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = instant === true;
   cover.classList.add("open");
-  setTimeout(() => cover.classList.add("gone"), reduce ? 0 : 2500);
-  setTimeout(() => stage.classList.add("open"), reduce ? 0 : 1500);          // curtains start parting as the flaps clear
-  setTimeout(() => stage.classList.add("revealed"), reduce ? 0 : 3300);      // names appear
-  setTimeout(() => { document.body.classList.remove("locked"); observeReveals(); }, reduce ? 0 : 4200);
+  setTimeout(() => cover.classList.add("gone"), reduce ? 0 : 3200);
+  setTimeout(() => stage.classList.add("open"), reduce ? 0 : 1900);          // curtains start parting as the flaps clear
+  setTimeout(() => stage.classList.add("revealed"), reduce ? 0 : 3900);      // names appear
+  setTimeout(() => { document.body.classList.remove("locked"); observeReveals(); }, reduce ? 0 : 4800);
 }
 cover.addEventListener("click", () => openInvite());
 cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
