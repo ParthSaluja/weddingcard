@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero-swans.webp">
-<link rel="preload" as="image" href="assets/medallion.webp">
+<link rel="preload" as="image" href="assets/intro-poster.jpg">
+<link rel="preload" as="image" href="assets/intro-end.jpg">
 <style>
   :root{
     --ivory:#f6f1e8;
@@ -54,84 +54,31 @@
   .reveal.in{opacity:1;transform:none}
   .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
 
-  /* ---------- cover: gatefold card ---------- */
-  .cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .cover-inner{position:relative;width:100%;max-width:480px;height:100%;perspective:1500px;perspective-origin:50% 50%}
-  .flap{
-    position:absolute;top:0;bottom:0;width:50%;
-    transform-style:preserve-3d;backface-visibility:hidden;
-    transition:transform 3.2s cubic-bezier(.45,.05,.3,1), filter 3.2s;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23m)' opacity='.25'/%3E%3C/svg%3E"),
-      linear-gradient(90deg,#8e9f86,#97a88f 50%,#8c9d84);
-  }
-  .flap.left{left:0;transform-origin:left center;box-shadow:inset -18px 0 24px -14px rgba(30,40,25,.35)}
-  .flap.right{right:0;transform-origin:right center;width:51%;
-    box-shadow:-6px 0 10px rgba(30,40,25,.28), inset 10px 0 18px -12px rgba(255,255,255,.25)}
-  .cover.open .flap.left{transform:rotateY(-118deg);filter:brightness(.7)}
-  .cover.open .flap.right{transform:rotateY(118deg);filter:brightness(.8)}
-  .label{
-    position:absolute;left:0;top:50%;width:min(40vw,186px);transform:translate(-50%,-56%);
-    filter:drop-shadow(0 6px 10px rgba(30,40,25,.32)) drop-shadow(0 1px 1px rgba(30,40,25,.25));
-  }
-  .label svg{display:block;width:100%;height:auto}
-  .label .mono{position:absolute;inset:0;display:grid;place-items:center;
-    font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,11.5vw,3.3rem);letter-spacing:.02em;
-    color:#b38d4f;text-shadow:0 1px 0 rgba(255,255,255,.7), 0 -1px 0 rgba(120,90,40,.35)}
-  .label .mono i{font-style:normal;font-size:.62em;margin:0 .08em;position:relative;top:.06em}
-  .label .pearls{position:absolute;left:50%;width:22%;transform:translateX(-50%)}
-  .label .pearls.top{top:7%}.label .pearls.bot{bottom:7%}
-  .tap{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:rgba(255,255,255,.92);pointer-events:none;
-    font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.35);animation:breathe 2.8s ease-in-out infinite;transition:opacity .4s}
-  .cover.open .tap{opacity:0}
+  /* ---------- cover: still of the closed card (first frame of the video) ---------- */
+  .cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;cursor:pointer;background:#e7e0d3;
+    transition:opacity .35s ease;-webkit-tap-highlight-color:transparent}
+  .cover img{width:100%;max-width:480px;height:100%;object-fit:cover}
+  .cover.open{opacity:0;pointer-events:none}
   .cover.gone{display:none}
+  .tap{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:rgba(255,255,255,.92);pointer-events:none;
+    font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.4);animation:breathe 2.8s ease-in-out infinite}
   @keyframes breathe{50%{opacity:.5}}
 
-  /* ---------- hero: embroidered stage with curtains ---------- */
-  .stage{position:relative;height:100svh;min-height:620px;max-height:960px;overflow:hidden;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E"),
-      linear-gradient(#f4eee3,#efe7da)}
-  .stage::before{content:"";position:absolute;inset:8px;border:1px solid rgba(176,141,87,.35);z-index:6;pointer-events:none;
-    box-shadow:inset 0 0 0 3px rgba(246,241,232,.9), inset 0 0 0 4px rgba(176,141,87,.25)}
-  .stage .names-wrap{position:absolute;left:0;right:0;top:19%;text-align:center;z-index:1;mix-blend-mode:multiply;
+  /* ---------- hero: intro video (card opens, curtains part), names on the last frame ---------- */
+  .intro{position:relative;height:100svh;min-height:560px;max-height:980px;overflow:hidden;
+    background:#efe6d8 url(assets/intro-end.jpg) center/cover no-repeat}
+  .intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .intro.skip video{display:none}
+  .intro .names-wrap{position:absolute;left:12%;right:12%;top:17%;text-align:center;mix-blend-mode:multiply;
     opacity:0;transform:translateY(10px);transition:opacity 1.6s ease, transform 1.6s ease}
-  .stage.revealed .names-wrap{opacity:1;transform:none}
-  .stage .eyebrow{color:#7c7a6e}
-  .stage .names{font-family:var(--script);color:rgba(75,88,82,.9);font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.15;margin-top:10px}
-  .stage .amp{color:var(--rose);font-size:.75em}
-  .stage .date{margin-top:10px;letter-spacing:.22em;font-size:.95rem;color:rgba(90,104,97,.85)}
-  .stage .villa-s{position:absolute;left:4%;width:92%;bottom:12.5%;z-index:2}
-  .stage .garden-s{position:absolute;left:0;right:0;bottom:0;height:15%;z-index:3;
-    background:url(assets/rosebud-divider.webp) center 18%/118% auto no-repeat, url(assets/rosebud-divider.webp) center 78%/118% auto no-repeat}
-  .valance{position:absolute;top:0;left:0;width:100%;z-index:5;filter:drop-shadow(0 3px 3px rgba(120,100,70,.18))}
-  .curtain{position:absolute;top:5%;height:58%;width:50.5%;z-index:4;
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 1px, transparent 1px 3px),
-      linear-gradient(180deg, transparent 80%, rgba(150,125,90,.14)),
-      repeating-linear-gradient(90deg,#e6dccb 0,#f6f0e6 6px,#fcf9f3 9px,#efe6d8 14px,#dccfbb 19px,#e6dccb 22px);
-    transition:clip-path 3.4s cubic-bezier(.55,.05,.3,1), transform 3.4s cubic-bezier(.55,.05,.3,1);
-    filter:drop-shadow(0 4px 6px rgba(120,100,70,.18))}
-  .curtain.l{left:0;transform-origin:left;clip-path:polygon(0 0,100% 0,100% 68%,100% 100%,0 100%)}
-  .curtain.r{right:0;transform-origin:right;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 68%)}
-  .stage.open .curtain.l{clip-path:polygon(0 0,58% 0,20% 68%,34% 100%,0 100%);transform:scaleX(.92)}
-  .stage.open .curtain.r{clip-path:polygon(42% 0,100% 0,100% 100%,66% 100%,80% 68%)}
-  .stage.open .curtain.r{transform:scaleX(.92)}
-  /* pearl trim on inner edge + hem */
-  .curtain::after{content:"";position:absolute;top:0;bottom:0;width:9px;
-    background:radial-gradient(circle at 50% 50%,#fffdf9 0 2.4px,#d8cbb6 3px,transparent 3.6px) 0 0/9px 9px repeat-y}
-  .curtain.l::after{right:2px}.curtain.r::after{left:2px}
-  .curtain::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;
-    background:radial-gradient(circle at 50% 50%,#fffdf9 0 2.4px,#d8cbb6 3px,transparent 3.6px) 0 0/9px 9px repeat-x}
-  .tie{position:absolute;top:calc(5% + 58% * .68 - 8px);width:30px;height:16px;z-index:5;opacity:0;transition:opacity 1s 2.4s;
-    background:radial-gradient(circle,#fffdf9 0 4px,#d8cbb6 5px,transparent 6px) center/16px 16px no-repeat,
-      linear-gradient(#c8a66b,#a7864d) center/100% 4px no-repeat;border-radius:4px}
-  .tie.l{left:calc(50.5% * .92 * .2 - 15px)}.tie.r{right:calc(50.5% * .92 * .2 - 15px)}
-  .stage.open .tie{opacity:1}
-  .scroll-hint{position:absolute;left:50%;bottom:2.4%;transform:translateX(-50%);z-index:7;color:var(--sage-deep);
-    font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;opacity:0;transition:opacity 1s 1s}
-  .stage.revealed .scroll-hint{opacity:.7;animation:nudge 2.2s 2s ease-in-out infinite}
+  .intro.revealed .names-wrap{opacity:1;transform:none}
+  .intro .eyebrow{color:#7c7568}
+  .intro .names{font-family:var(--script);color:rgba(75,88,82,.9);font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.15;margin-top:10px}
+  .intro .amp{color:var(--rose);font-size:.75em}
+  .intro .date{margin-top:10px;letter-spacing:.22em;font-size:.95rem;color:rgba(90,104,97,.9)}
+  .scroll-hint{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);color:var(--sage-deep);
+    font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;opacity:0;transition:opacity 1s 1s;z-index:2}
+  .intro.revealed .scroll-hint{opacity:.75;animation:nudge 2.2s 2s ease-in-out infinite}
   @keyframes nudge{50%{transform:translate(-50%,5px)}}
 
   /* ---------- welcome (swans) ---------- */
@@ -245,71 +192,30 @@
   /* desktop backdrop */
   @media (min-width:600px){ body{background:#e3dccd} }
   @media (prefers-reduced-motion:reduce){
-    /* keep the sequence, but soften it: flaps fade instead of swinging in 3D */
     .reveal{opacity:1;transform:none;transition:none}
-    .flap{transition:opacity 1.4s ease}
-    .cover.open .flap.left,.cover.open .flap.right{transform:none;opacity:0;filter:none}
     .tap,.scroll-hint{animation:none}
   }
+
 </style>
 </head>
 <body class="locked">
 
-<!-- =============== COVER: gatefold card (tap to open) =============== -->
+<!-- =============== COVER: closed card (tap to open) =============== -->
 <div class="cover" id="cover" role="button" tabindex="0" aria-label="Tap to open the invitation">
-  <div class="cover-inner">
-    <div class="flap left"></div>
-    <div class="flap right">
-      <div class="label">
-        <svg viewBox="0 0 200 280" aria-hidden="true">
-          <defs>
-            <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#efe8db"/></linearGradient>
-            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2b278"/><stop offset=".5" stop-color="#b08d57"/><stop offset="1" stop-color="#c9a56a"/></linearGradient>
-          </defs>
-          <path fill="url(#card)" d="M42 16 C62 16 76 14 86 8 Q100 0 114 8 C124 14 138 16 158 16 Q170 16 172 6 Q184 26 194 30 Q186 34 186 48 L186 108 Q176 140 186 172 L186 232 Q186 246 194 250 Q184 254 172 274 Q170 264 158 264 C138 264 124 266 114 272 Q100 280 86 272 C76 266 62 264 42 264 Q30 264 28 274 Q16 254 6 250 Q14 246 14 232 L14 172 Q24 140 14 108 L14 48 Q14 34 6 30 Q16 26 28 6 Q30 16 42 16 Z"/>
-          <g fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 1.6">
-            <path d="M48 34 C70 34 80 30 100 22 C120 30 130 34 152 34 M48 246 C70 246 80 250 100 258 C120 250 130 246 152 246"/>
-            <path d="M34 60 C30 76 46 80 40 96 C34 110 26 104 30 96 M166 60 C170 76 154 80 160 96 C166 110 174 104 170 96"/>
-            <path d="M34 220 C30 204 46 200 40 184 C34 170 26 176 30 184 M166 220 C170 204 154 200 160 184 C166 170 174 176 170 184"/>
-            <path d="M52 40 q-12 2 -14 14 q8 -2 10 4 M148 40 q12 2 14 14 q-8 -2 -10 4 M52 240 q-12 -2 -14 -14 q8 2 10 -4 M148 240 q12 -2 14 -14 q-8 2 -10 -4"/>
-          </g>
-        </svg>
-        <img class="pearls top" src="assets/pearl.png" alt="" style="width:9%;left:50%">
-        <img class="pearls bot" src="assets/pearl.png" alt="" style="width:9%;left:50%">
-        <div class="mono"><span><span data-bind="i1">R</span><i>&amp;</i><span data-bind="i2">P</span></span></div>
-      </div>
-    </div>
-    <div class="tap">Tap to open</div>
-  </div>
+  <img src="assets/intro-poster.jpg" alt="Sage linen invitation sealed with a gold R&amp;P wax seal">
+  <div class="tap">Tap to open</div>
 </div>
 
 <main class="page" id="page">
 
-  <!-- =============== HERO: embroidered stage, curtains part =============== -->
-  <section class="stage" id="stage" aria-label="Rishika and Parth, 26 January 2027">
+  <!-- =============== HERO: intro video, names appear on its last frame =============== -->
+  <section class="intro" id="intro" aria-label="Rishika and Parth, 26 January 2027">
+    <video id="intro-video" src="assets/intro.mp4" poster="assets/intro-poster.jpg" muted playsinline preload="auto" disablepictureinpicture></video>
     <div class="names-wrap">
       <p class="eyebrow">We're getting married</p>
       <div class="names"><span data-bind="bride">Rishika</span><br><span class="amp">&amp;</span> <span data-bind="groom">Parth</span></div>
       <div class="date" data-bind="dateShort">January 26, 2027</div>
     </div>
-    <img class="villa-s" src="assets/villa.webp" alt="">
-    <div class="garden-s"></div>
-    <div class="curtain l"></div><div class="curtain r"></div>
-    <span class="tie l"></span><span class="tie r"></span>
-    <svg class="valance" viewBox="0 0 400 70" aria-hidden="true">
-      <defs><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf8f2"/><stop offset="1" stop-color="#e9e0d1"/></linearGradient></defs>
-      <path fill="url(#sw)" d="M0 0 H400 V10 Q333 78 266 10 Q200 78 133 10 Q66 78 0 10 Z"/>
-      <g fill="none" stroke="#d9ccb7" stroke-width="1.2">
-        <path d="M8 14 Q66 52 125 14 M18 20 Q66 44 115 20 M141 14 Q200 52 258 14 M151 20 Q200 44 248 20 M274 14 Q333 52 392 14 M284 20 Q333 44 382 20"/>
-      </g>
-      <g fill="none" stroke-linecap="round">
-        <path stroke="#d6c8b2" stroke-width="5.6" stroke-dasharray="0 7.4" d="M2 13 Q66 76 131 13 Q200 76 264 13 Q333 76 398 13"/>
-        <path stroke="#fffdf8" stroke-width="4.4" stroke-dasharray="0 7.4" d="M2 12.4 Q66 75.4 131 12.4 Q200 75.4 264 12.4 Q333 75.4 398 12.4"/>
-        <path stroke="#d6c8b2" stroke-width="5" stroke-dasharray="0 6.6" d="M133 10 V48 M266 10 V48 M4 10 V40 M396 10 V40"/>
-        <path stroke="#fffdf8" stroke-width="3.8" stroke-dasharray="0 6.6" d="M133 9.5 V47.5 M266 9.5 V47.5 M4 9.5 V39.5 M396 9.5 V39.5"/>
-      </g>
-      <rect width="400" height="6" fill="#efe6d7"/>
-    </svg>
     <div class="scroll-hint">Scroll ⌄</div>
   </section>
 
@@ -478,18 +384,27 @@ const CONFIG = {
 // bind simple text
 document.querySelectorAll("[data-bind]").forEach(el => { const v = CONFIG[el.dataset.bind]; if (v) el.textContent = v; });
 
-// card -> curtains -> names
-const cover = document.getElementById("cover"), stage = document.getElementById("stage");
-let opened = false;
+// tap card -> play intro video -> names appear on the final frame
+const cover = document.getElementById("cover"), intro = document.getElementById("intro"), vid = document.getElementById("intro-video");
+let opened = false, revealed = false;
+function reveal(){
+  if (revealed) return; revealed = true;
+  intro.classList.add("revealed");
+  setTimeout(() => { document.body.classList.remove("locked"); observeReveals(); }, 900);
+}
+function skipToEnd(){ intro.classList.add("skip"); reveal(); }
 function openInvite(instant){
   if (opened) return; opened = true;
-  const reduce = instant === true;
   cover.classList.add("open");
-  setTimeout(() => cover.classList.add("gone"), reduce ? 0 : 3200);
-  setTimeout(() => stage.classList.add("open"), reduce ? 0 : 1900);          // curtains start parting as the flaps clear
-  setTimeout(() => stage.classList.add("revealed"), reduce ? 0 : 3900);      // names appear
-  setTimeout(() => { document.body.classList.remove("locked"); observeReveals(); }, reduce ? 0 : 4800);
+  setTimeout(() => cover.classList.add("gone"), 400);
+  if (instant === true) return skipToEnd();
+  const p = vid.play();
+  if (p && p.catch) p.catch(skipToEnd);                       // if the browser refuses to play, jump to the final scene
+  setTimeout(reveal, 12000);                                  // safety net
 }
+vid.addEventListener("timeupdate", () => { if (vid.duration && vid.currentTime > vid.duration - 1.1) reveal(); });
+vid.addEventListener("ended", reveal);
+vid.addEventListener("error", () => { if (opened) skipToEnd(); });
 cover.addEventListener("click", () => openInvite());
 cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
 
