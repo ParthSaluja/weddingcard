@@ -54,9 +54,15 @@
   .pad{padding:72px 28px}
 
   /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1)}
+  /* scroll reveals: things that enter together cascade in reading order (delays set in JS) */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease-out, transform .8s ease-out}
+  .reveal.soft{transform:translateY(8px)}                 /* small labels: barely move */
+  .reveal.pop{transform:translateY(14px) scale(.96)}      /* icons and illustrations */
   .reveal.in{opacity:1;transform:none}
-  .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+  /* headings and key lines rise in word by word */
+  .words .w{display:inline-block;opacity:0;transform:translateY(.45em);
+    transition:opacity .7s ease-out, transform .7s ease-out;transition-delay:calc(var(--i,0) * 70ms + var(--d,0ms))}
+  .words.in .w{opacity:1;transform:none}
 
   /* ---------- cover: still of the closed card (first frame of the video) ---------- */
   .cover{position:fixed;inset:0;z-index:var(--z-cover);display:flex;justify-content:center;cursor:pointer;background:#e7e0d3;
@@ -168,7 +174,7 @@
   .dc-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(176,141,87,.3);font-size:1.05rem}
 
   /* ---------- layout edit mode (?edit) ---------- */
-  body.edit .reveal{opacity:1!important;transform:none!important}
+  body.edit .reveal,body.edit .words .w{opacity:1!important;transform:none!important}
   body.edit [data-edit]{outline:1px dashed rgba(77,91,71,.55);outline-offset:2px;cursor:grab}
   body.edit [data-edit].sel{outline:2px solid #c0392b;touch-action:none;cursor:grabbing}
   .edit-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:var(--z-toolbar);display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;
@@ -222,7 +228,7 @@
   /* desktop backdrop */
   @media (min-width:600px){ body{background:#e3dccd} }
   @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
+    .reveal,.words .w{opacity:1;transform:none;transition:none}
     .tap,.scroll-hint svg{animation:none!important}
   }
 
@@ -296,7 +302,7 @@
       <p class="italic reveal" id="dc-lead" style="color:var(--ink)">Two celebrations, two moods.</p>
     </div>
     <img class="guests reveal d1" src="assets/dresscode-guests.webp" alt="Guests in festive attire" loading="lazy">
-    <ul class="dc-list reveal d2" id="dc"></ul>
+    <ul class="dc-list" id="dc"></ul>
   </section>
 
   <!-- =============== OUR STORY (placeholder copy) =============== -->
@@ -308,7 +314,7 @@
         <div class="rule"></div>
         <p class="italic">[Placeholder] Two or three lines about how you met, the proposal, or what you're most excited about.</p>
         <p class="italic">We can't wait to celebrate the beginning of forever with the people we love most.</p>
-        <div class="sign">Rishika &amp; Parth</div>
+        <div class="sign reveal">Rishika &amp; Parth</div>
       </div>
     </div>
   </section>
@@ -504,7 +510,7 @@ document.getElementById("events").innerHTML = EVENTS.map(ev => ev.style === "arc
 // ---------- dress code + rsvp options ----------
 const dcEl = document.getElementById("dc"), evOpts = document.getElementById("ev-opts");
 EVENTS.forEach(ev => {
-  dcEl.insertAdjacentHTML("beforeend", `<li><span>${ev.name}</span><span>${ev.dress}</span></li>`);
+  dcEl.insertAdjacentHTML("beforeend", `<li class="reveal soft"><span>${ev.name}</span><span>${ev.dress}</span></li>`);
   evOpts.insertAdjacentHTML("beforeend", `<label class="opt"><input type="checkbox" name="events" value="${ev.name}" checked><span>${ev.name}</span></label>`);
 });
 if (EVENTS.length === 1) {
@@ -551,12 +557,43 @@ form.addEventListener("submit", e => {
   form.classList.add("hidden"); document.getElementById("thanks").classList.remove("hidden");
 });
 
-// scroll reveals
+// ---------- scroll reveals ----------
+// split headings and key lines into words so they rise in one after another
+function splitWords(el){
+  let i = 0;
+  (function walk(node){
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement("span"); w.className = "w"; w.style.setProperty("--i", i++); w.textContent = part; frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+    });
+  })(el);
+  el.classList.remove("reveal"); el.classList.add("words");
+}
+document.querySelectorAll("main .h-section, .fr-title, .ev-name, .ty-1, .ty-num, .ty-2, .lead, .swans .person, .story-text p, footer .names")
+  .forEach(splitWords);
+// small labels move less, images pop gently
+document.querySelectorAll(".reveal").forEach(el => {
+  if (el.matches(".eyebrow, .ev-day, .ev-time, .ev-city, .fr-city")) el.classList.add("soft");
+  else if (el.matches("img, .icon")) el.classList.add("pop");
+});
 function observeReveals(){
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  }), { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+  const io = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((en, i) => {
+        const el = en.target, d = Math.min(i, 7) * 110;          // cascade, capped so nothing waits too long
+        if (el.classList.contains("words")) el.style.setProperty("--d", d + "ms"); else el.style.transitionDelay = d + "ms";
+        el.classList.add("in"); io.unobserve(el);
+      });
+  }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".reveal:not(.in), .words:not(.in)").forEach(el => io.observe(el));
 }
 // allow deep links / reduced motion to skip the doors
 if (location.hash === "#open") openInvite(true);
