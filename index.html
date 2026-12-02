@@ -198,6 +198,7 @@
   .ev-name{font-family:var(--script);font-size:clamp(2.7rem,12.5vw,3.5rem);color:var(--sage-deep);line-height:1.1;margin-top:4px}
   .ev-time{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);margin-top:4px}
   .ev-venue{font-size:1.2rem;font-weight:600;color:var(--ink);line-height:1.25;margin-top:10px}
+  .ev-address{font-size:1rem;color:var(--ink);line-height:1.3;margin-top:2px}
   .ev-city{font-size:.95rem;color:var(--ink-soft)}
   .big-date{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 2px}
   .big-date .num{font-size:3.4rem;font-weight:500;line-height:1;color:var(--sage-deep);padding:0 12px;border-left:1px solid var(--gold);border-right:1px solid var(--gold)}
@@ -205,6 +206,18 @@
   .big-date .side:first-child{text-align:right}.big-date .side:last-child{text-align:left}
   .arch-in .btn{min-width:0;width:100%;max-width:240px;padding:11px 10px;font-size:.76rem;letter-spacing:.12em}
   .on-art .btn{text-shadow:none}
+  /* regal plaque buttons: ivory, double gold hairline, gold lettering, diamond ornaments */
+  .regal-btns{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;width:100%}
+  .regal{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:236px;padding:12px 26px;
+    background:#fbf7ee;color:#7a5a2c;text-decoration:none;text-shadow:none;font-family:var(--serif);font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    border:1px solid #b08d57;border-radius:2px;box-shadow:inset 0 0 0 3px #fbf7ee, inset 0 0 0 4px rgba(176,141,87,.55), 0 2px 6px rgba(122,90,44,.12);
+    transition:transform .15s ease-out, box-shadow .15s ease-out}
+  .regal svg{width:15px;height:15px;flex:none}
+  .regal::before,.regal::after{content:"";position:absolute;top:50%;width:7px;height:7px;background:#b08d57;transform:translateY(-50%) rotate(45deg)}
+  .regal::before{left:-4px}.regal::after{right:-4px}
+  .regal:hover{box-shadow:inset 0 0 0 3px #fbf7ee, inset 0 0 0 4px rgba(176,141,87,.8), 0 4px 10px rgba(122,90,44,.18)}
+  .regal:active{transform:scale(.98)}
+  .regal:focus-visible{outline:2px solid #7a5a2c;outline-offset:3px}
 
   /* ---------- dress code ---------- */
   .dress{padding:24px 28px 64px}
@@ -449,11 +462,11 @@ const CONFIG = {
   events: {
     cocktail: { name: "Cocktail", title: "The<br>Cocktail", style: "frame", icon: "icon-coupe",
       day: "Monday", date: "25 January 2027", timeLine: "Cocktails · 7:00 PM onwards", time: "7:00 PM onwards",
-      venue: "La Caveria", city: "Delhi", map: "https://maps.app.goo.gl/Y1UkbXip5Q5m6Rt57",
+      venue: "La Caveria", address: "GT Karnal Road, Ashok Vihar", city: "Delhi", map: "https://maps.app.goo.gl/Y1UkbXip5Q5m6Rt57",
       start: "2027-01-25T19:00:00+05:30", hours: 5, dress: "Sparkles, sequins & all things shiny" },
     wedding: { name: "Wedding", title: "The Wedding", style: "arch", icon: "icon-rings",
       day: "Tuesday", date: "26 January 2027", dayNum: "26", monthYear: "January 2027", time: "11:00 AM onwards",
-      venue: "The Grandeur by Lavanya", city: "Delhi", map: "https://maps.app.goo.gl/q7JravT4KvTttbqQ8",
+      venue: "The Grandeur by Lavanya", address: "Wazirpur", city: "Delhi", map: "https://maps.app.goo.gl/q7JravT4KvTttbqQ8",
       start: "2027-01-26T11:00:00+05:30", hours: 8, dress: "Regal & traditional Indian" },
     sagan: { name: "Sagan", title: "The<br>Sagan", style: "frame", icon: null,
       day: "Sunday", date: "17 January 2027", timeLine: "Dinner · 7:00 PM onwards", time: "7:00 PM onwards",
@@ -552,7 +565,7 @@ function calLink(ev){
   return "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent(`${ev.name} · ${CONFIG.bride} & ${CONFIG.groom}`)
     + "&dates=" + gstamp(st) + "/" + gstamp(en)
-    + "&location=" + encodeURIComponent(`${ev.venue}, ${ev.city}`)
+    + "&location=" + encodeURIComponent([ev.venue, ev.address, ev.city].filter(Boolean).join(", "))
     + "&details=" + encodeURIComponent(`${ev.name} of ${CONFIG.bride} & ${CONFIG.groom}\nDress code: ${ev.dress}${ev.map ? "\nMap: " + ev.map : ""}`);
 }
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -588,10 +601,11 @@ function archEvent(ev){
         <div class="big-date reveal d1"><span class="side">${ev.day}</span><span class="num">${ev.dayNum}</span><span class="side">${ev.monthYear}</span></div>
         <div class="ev-time reveal d1">${ev.time}</div>
         <div class="ev-venue reveal d2">${ev.venue}</div>
+        ${ev.address ? `<div class="ev-address reveal d2">${ev.address}</div>` : ""}
         <div class="ev-city reveal d2">${ev.city}</div>
-        <div class="btns reveal d3" style="width:100%">
-          ${ev.map ? `<a class="btn solid" href="${ev.map}" target="_blank" rel="noopener">Open in Maps</a>` : ""}
-          ${cal ? `<a class="btn solid" href="${cal}" target="_blank" rel="noopener">Add to Calendar</a>` : ""}
+        <div class="regal-btns reveal d3">
+          ${ev.map ? `<a class="regal" href="${ev.map}" target="_blank" rel="noopener">${PIN}<span>Open in Maps</span></a>` : ""}
+          ${cal ? `<a class="regal" href="${cal}" target="_blank" rel="noopener">${CAL}<span>Add to Calendar</span></a>` : ""}
         </div>
       </div>
     </div>
