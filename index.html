@@ -119,27 +119,25 @@
     padding:12px 18px;border:1px solid var(--sage);color:var(--sage-deep);background:transparent;border-radius:999px;text-decoration:none;cursor:pointer}
   .btn.solid{background:var(--sage-deep);color:var(--ivory);border-color:var(--sage-deep)}
 
-  /* ---------- schedule ---------- */
-  .schedule{padding:24px 20px 40px}
-  .day{margin-top:44px}
-  .day-label{text-align:center;margin-bottom:18px}
-  .day-label .script{font-size:2rem;color:var(--rose);line-height:1}
-  .tl{position:relative}
-  .tl::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;border-left:2px dotted rgba(176,141,87,.55)}
-  .ev{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;min-height:120px;position:relative}
-  .ev .icon{justify-self:end;width:110px;padding-right:6px}
-  .ev .pearl{width:26px;justify-self:center;z-index:1}
-  .ev .info{padding-left:8px}
-  .ev .time{font-size:1.35rem;color:var(--sage-deep);font-weight:500;line-height:1.1}
-  .ev .name{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
-  .ev .place{font-style:italic;font-size:.95rem;color:var(--ink-soft)}
-  .ev:nth-child(even) .icon{order:3;justify-self:start;padding:0 0 0 6px}
-  .ev:nth-child(even) .pearl{order:2}
-  .ev:nth-child(even) .info{order:1;text-align:right;padding:0 8px 0 0}
-  .ev .icon.empty{font-family:var(--script);font-size:2.6rem;color:var(--gold);text-align:center;width:90px;opacity:.8}
-
-  .ev .maplink{display:inline-block;margin-top:6px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px}
-  .venue-hero{width:112%;max-width:none;margin:18px -6% 0}
+  /* ---------- celebrations: embroidered frame panel (border-image so it grows with content) ---------- */
+  .celebrate{--s:calc(min(100vw,480px) / 1072);padding:28px 0 10px}
+  .frame{border-style:solid;
+    border-width:calc(var(--s)*480) calc(var(--s)*215) calc(var(--s)*560) calc(var(--s)*215);
+    border-image:url(assets/celebrations-frame.webp) 480 215 560 215 fill / calc(var(--s)*480) calc(var(--s)*215) calc(var(--s)*560) calc(var(--s)*215) stretch stretch;
+    text-align:center}
+  .frame-inner{margin:calc(var(--s)*-20) -4px calc(var(--s)*-250)}
+  .frame .h-section{font-size:clamp(1.6rem,7.4vw,2.2rem);line-height:1.05}
+  .evc{padding:10px 0 2px}
+  .evc .icon{width:min(64px,18vw);margin:0 auto 2px}
+  .evc .day{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+  .evc h3{font-family:var(--script);font-weight:400;font-size:2rem;color:var(--sage-deep);margin-top:2px;line-height:1.1}
+  .evc .time{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+  .evc .place{font-style:italic;font-size:1rem;color:var(--ink);margin-top:2px;line-height:1.25}
+  .maplink{display:inline-block;margin-top:10px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-deep);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+  .pearl-rule{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px auto 2px;width:60%}
+  .pearl-rule::before,.pearl-rule::after{content:"";flex:1;height:1px;background:rgba(176,141,87,.55)}
+  .pearl-rule img{width:12px}
+  .frame .btn{padding:11px 16px;font-size:.7rem}
 
   /* ---------- dress code ---------- */
   .dress{padding-bottom:64px}
@@ -257,15 +255,17 @@
     </div>
   </section>
 
-  <!-- =============== CELEBRATIONS (venues + schedule) =============== -->
-  <section class="schedule center" aria-label="The celebrations">
-    <img class="divider reveal" src="assets/rosebud-divider.webp" alt="" loading="lazy">
-    <p class="eyebrow reveal" style="margin-top:44px">Where we celebrate</p>
-    <h2 class="h-section reveal d1" style="margin-top:8px">The Celebrations</h2>
-    <img class="venue-hero reveal d1" src="assets/villa.webp" alt="" loading="lazy">
-    <div id="days"></div>
-    <div class="btns reveal" style="margin-top:36px">
-      <button class="btn" id="cal" type="button">Add to Calendar</button>
+  <!-- =============== CELEBRATIONS: framed panel =============== -->
+  <section class="celebrate" aria-label="The celebrations">
+    <div class="frame">
+      <div class="frame-inner">
+        <h2 class="h-section reveal">The Celebrations</h2>
+        <div class="rule"></div>
+        <div id="days"></div>
+        <div class="btns reveal" style="margin-top:14px">
+          <button class="btn" id="cal" type="button">Add to Calendar</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -410,19 +410,14 @@ cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ")
 
 // schedule + dress code + rsvp options
 const daysEl = document.getElementById("days"), dcEl = document.getElementById("dc"), evOpts = document.getElementById("ev-opts");
-CONFIG.days.forEach(day => {
-  const d = document.createElement("div"); d.className = "day";
-  d.innerHTML = `<div class="day-label reveal"><div class="script">${day.day}</div><div class="eyebrow">${day.date}</div></div><div class="tl"></div>`;
-  const tl = d.querySelector(".tl");
-  day.events.forEach(ev => {
-    const row = document.createElement("div"); row.className = "ev reveal";
-    const icon = ev.icon ? `<img class="icon" src="assets/${ev.icon}.webp" alt="" loading="lazy">` : `<div class="icon empty">${ev.name[0]}</div>`;
-    row.innerHTML = `${icon}<img class="pearl" src="assets/pearl.png" alt=""><div class="info"><div class="time">${ev.name}</div><div class="name">${ev.time}</div><div class="place">${ev.venue}</div><a class="maplink" href="${ev.map}" target="_blank" rel="noopener">Open in Maps</a></div>`;
-    tl.appendChild(row);
+CONFIG.days.forEach((day, di) => {
+  day.events.forEach((ev, ei) => {
+    const sep = (di || ei) ? `<div class="pearl-rule reveal"><img src="assets/pearl.png" alt=""></div>` : "";
+    const icon = ev.icon ? `<img class="icon" src="assets/${ev.icon}.webp" alt="" loading="lazy">` : "";
+    daysEl.insertAdjacentHTML("beforeend", `${sep}<div class="evc reveal">${icon}<div class="day">${day.day} · ${day.date}</div><h3>${ev.name}</h3><div class="time">${ev.time}</div><div class="place">${ev.venue}</div><a class="maplink" href="${ev.map}" target="_blank" rel="noopener">Open in Maps</a></div>`);
     dcEl.insertAdjacentHTML("beforeend", `<li><span>${ev.name}</span><span>${ev.dress}</span></li>`);
     evOpts.insertAdjacentHTML("beforeend", `<label class="opt"><input type="checkbox" name="events" value="${ev.name}" checked><span>${ev.name}</span></label>`);
   });
-  daysEl.appendChild(d);
 });
 
 // countdown
