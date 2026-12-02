@@ -15,7 +15,7 @@
 <link rel="preload" as="image" href="assets/intro-end.jpg">
 <style>
   :root{
-    --z-raised:2;--z-cover:50;--z-toolbar:100;--z-modal:110;
+    --z-raised:2;--z-float:40;--z-cover:50;--z-toolbar:100;--z-modal:110;
     --ivory:#f6f1e8;
     --ivory-2:#efe8db;
     --sage:#7f8f74;
@@ -143,6 +143,16 @@
   .rsvp-contacts h4{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#9a5966}
   .rsvp-contacts p{font-size:1.12rem;font-weight:600;color:var(--sage-deep);line-height:1.5;margin-top:6px}
 
+  /* ---------- background music toggle ---------- */
+  .music{position:fixed;z-index:var(--z-float);top:calc(14px + env(safe-area-inset-top));right:max(14px, calc((100vw - 480px) / 2 + 14px));
+    width:44px;height:44px;border-radius:50%;border:1px solid rgba(77,91,71,.35);background:rgba(251,248,241,.9);color:var(--sage-deep);
+    display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s ease-out;box-shadow:0 2px 8px rgba(60,50,30,.12)}
+  .music.show{opacity:1;pointer-events:auto}
+  .music svg{width:20px;height:20px}
+  .music .off{display:none}
+  .music[aria-pressed="false"] .on{display:none}
+  .music[aria-pressed="false"] .off{display:block}
+
   /* ---------- the 10 years line ---------- */
   .ten-years{padding:20px 32px 56px}
   .ten-years .ty-1{font-size:1.25rem;font-style:italic;color:var(--ink)}
@@ -262,6 +272,12 @@
   <img src="assets/intro-poster.jpg" alt="Sage linen invitation sealed with a gold R&amp;P wax seal">
   <div class="tap">Tap to open</div>
 </div>
+
+<audio id="bgm" src="assets/music.m4a" preload="auto" loop></audio>
+<button class="music" id="music" type="button" aria-label="Mute music" aria-pressed="true">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
 
 <main class="page" id="page">
 
@@ -476,6 +492,7 @@ function openInvite(instant){
   if (opened) return; opened = true;
   cover.classList.add("open");
   document.body.classList.remove("locked");                          // guests can scroll while the intro plays
+  if (instant !== true) startMusic();
   setTimeout(() => cover.classList.add("gone"), 400);
   if (instant === true) return skipToEnd();
   const p = vid.play();
@@ -609,6 +626,27 @@ form.addEventListener("submit", e => {
   const data = Object.fromEntries(new FormData(form)); data.events = new FormData(form).getAll("events");
   console.log("RSVP (draft, not sent anywhere):", data);
   form.classList.add("hidden"); document.getElementById("thanks").classList.remove("hidden");
+});
+
+// ---------- background music (Raga Desh, from 0:57): starts on the opening tap, toggle top-right ----------
+const bgm = document.getElementById("bgm"), musicBtn = document.getElementById("music");
+let musicWanted = true;
+function setMusicUI(on){ musicBtn.setAttribute("aria-pressed", on); musicBtn.setAttribute("aria-label", on ? "Mute music" : "Play music"); }
+function startMusic(){
+  musicBtn.classList.add("show");
+  bgm.volume = 0.6;
+  const p = bgm.play();
+  if (p && p.catch) p.catch(() => { musicWanted = false; setMusicUI(false); });   // blocked: show the play button instead
+  setMusicUI(true);
+}
+musicBtn.addEventListener("click", () => {
+  musicWanted = bgm.paused;
+  if (musicWanted) { bgm.play().catch(() => {}); } else { bgm.pause(); }
+  setMusicUI(musicWanted);
+});
+// pause when the guest switches apps / tabs, resume when they come back
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) bgm.pause(); else if (musicWanted && musicBtn.classList.contains("show")) bgm.play().catch(() => {});
 });
 
 // ---------- scroll reveals ----------
