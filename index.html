@@ -113,12 +113,13 @@
   @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
   /* ---------- invitation on the swans panel (9-slice so the text band can grow a little) ---------- */
-  .swans{--s:calc(min(100vw,480px) / 1034)}
+  .swans{--s:calc(min(100vw,480px) / 842)}
+  /* taller panel (842x1868): clear linen from 31% to 69%; only that band may grow, and only if the text needs it */
   .swans .panel{border-style:solid;
-    border-width:calc(var(--s)*640) calc(var(--s)*150) calc(var(--s)*690) calc(var(--s)*150);
-    border-image:url(assets/hero-swans.webp) 640 150 690 150 fill / calc(var(--s)*640) calc(var(--s)*150) calc(var(--s)*690) calc(var(--s)*150) stretch stretch}
-  .swans .inner{min-height:calc(var(--s)*590);display:flex;flex-direction:column;justify-content:center;
-    text-align:center;margin:calc(var(--s)*235) 0 calc(var(--s)*30);padding:0 18px}
+    border-width:calc(var(--s)*579) calc(var(--s)*143) calc(var(--s)*578) calc(var(--s)*143);
+    border-image:url(assets/invite-panel.webp) 579 143 578 143 fill / calc(var(--s)*579) calc(var(--s)*143) calc(var(--s)*578) calc(var(--s)*143) stretch stretch}
+  .swans .inner{min-height:calc(var(--s)*711);display:flex;flex-direction:column;justify-content:center;
+    text-align:center;margin:calc(var(--s)*45) -4px calc(var(--s)*25);padding:0 6px}
   /* hierarchy: names lead, invitation lines support, date closes */
   .swans .eyebrow{font-size:.74rem;letter-spacing:.14em}
   .swans .h-section{font-family:var(--serif);font-size:clamp(1.55rem,7vw,1.85rem);font-weight:500;line-height:1.15;margin-top:10px}
@@ -148,7 +149,7 @@
   .btn.solid{background:var(--sage-deep);color:#fbf8f1;border-color:var(--sage-deep)}
 
   /* ---------- Aligarh: host family wording, families, RSVP contacts ---------- */
-  .swans .inner.host-mode{padding:0 18px}
+  .swans .inner.host-mode{padding:0 8px}
   .swans .host{font-size:clamp(1.1rem,5vw,1.3rem);font-weight:600;color:var(--sage-deep);line-height:1.25}
   .swans .lead.small{font-size:1rem;line-height:1.35;margin-top:6px}
   .swans .occasion{font-size:clamp(1.5rem,7vw,1.85rem);font-weight:600;color:var(--sage-deep);line-height:1.15;margin:4px 0}
