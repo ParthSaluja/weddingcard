@@ -124,6 +124,25 @@
     padding:12px 16px;border:1px solid var(--sage-deep);color:var(--sage-deep);background:rgba(251,248,241,.75);border-radius:999px;text-decoration:none;cursor:pointer}
   .btn.solid{background:var(--sage-deep);color:#fbf8f1;border-color:var(--sage-deep)}
 
+  /* ---------- Aligarh: host family wording, families, RSVP contacts ---------- */
+  .swans .inner.host-mode{padding:0 18px}
+  .swans .host{font-size:clamp(1.1rem,5vw,1.3rem);font-weight:600;color:var(--sage-deep);line-height:1.25}
+  .swans .lead.small{font-size:1rem;line-height:1.35;margin-top:6px}
+  .swans .occasion{font-size:clamp(1.5rem,7vw,1.85rem);font-weight:600;color:var(--sage-deep);line-height:1.15;margin:4px 0}
+  .swans .first{font-family:var(--script);font-size:clamp(2.4rem,11vw,3rem);color:var(--sage-deep);line-height:1.1}
+  .swans .with{font-family:var(--script);font-size:1.6rem;color:var(--rose);line-height:1}
+  .families{padding:8px 28px 40px}
+  .fam{margin-top:22px}
+  .fam .who{font-family:var(--script);font-size:2.3rem;line-height:1.1;color:var(--sage-deep)}
+  .fam p{font-size:1.05rem;color:var(--ink);line-height:1.4}
+  .fam .res{font-size:.95rem;color:var(--ink-soft);font-style:italic}
+  .credits{display:grid;gap:18px;margin-top:30px}
+  .credits h4{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#9a5966}
+  .credits p{font-size:1.05rem;color:var(--ink);line-height:1.45;margin-top:4px}
+  .rsvp-contacts{margin:18px auto 6px;max-width:330px}
+  .rsvp-contacts h4{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#9a5966}
+  .rsvp-contacts p{font-size:1.12rem;font-weight:600;color:var(--sage-deep);line-height:1.5;margin-top:6px}
+
   /* ---------- the 10 years line ---------- */
   .ten-years{padding:20px 32px 56px}
   .ten-years .ty-1{font-size:1.25rem;font-style:italic;color:var(--ink)}
@@ -275,6 +294,9 @@
     </div>
   </section>
 
+  <!-- =============== FAMILIES (Aligarh link only) =============== -->
+  <section class="families center" id="families" hidden></section>
+
   <!-- =============== COUNTDOWN =============== -->
   <section class="countdown" id="countdown" aria-label="Countdown">
     <h2 class="h-section reveal" data-edit="cd-title">Countdown</h2>
@@ -329,6 +351,7 @@
     <div class="rule"></div>
     <p class="eyebrow reveal d2">Kindly respond by<br><span data-bind="rsvpBy">10 January 2027</span></p>
 
+    <div class="rsvp-contacts reveal" id="rsvp-contacts" hidden></div>
     <form id="rsvp-form" novalidate>
       <div class="field">
         <label for="f-name">Full name *</label>
@@ -410,7 +433,26 @@ const CONFIG = {
     c:  { events: ["cocktail"], when: "25 January 2027<br>Delhi", hero: "January 25, 2027",
           footer: "25 January 2027 · Delhi", countdown: "cocktail", lead: "to celebrate the wedding of" },
     s:  { events: ["sagan"], when: "17 January 2027<br>Aligarh", hero: "January 17, 2027",
-          footer: "17 January 2027 · Aligarh", countdown: "sagan", lead: "to celebrate the Sagan ceremony of" },
+          footer: "17 January 2027 · Aligarh", countdown: "sagan", lead: "to celebrate the Sagan ceremony of",
+          // wording and names from the printed Aligarh card
+          invite: `<p class="host reveal">Mrs.&nbsp;Vinita&nbsp;Gupta &amp; Mr.&nbsp;Santosh&nbsp;Kumar&nbsp;Gupta</p>
+                   <p class="lead small reveal">request the pleasure of your gracious presence on the auspicious occasion of the</p>
+                   <p class="occasion reveal">Wedding Ceremony</p>
+                   <p class="lead small reveal">of their daughter</p>
+                   <div class="first reveal">Rishika</div><div class="with reveal">with</div><div class="first reveal">Parth</div>
+                   <p class="eyebrow when reveal">Sunday, 17 January 2027<br>Aligarh</p>`,
+          families: `<img class="divider reveal" src="assets/rosebud-divider.webp" alt="" loading="lazy">
+                   <div class="fam"><div class="who reveal">Rishika</div>
+                     <p class="reveal">Grand D/o Mrs.&nbsp;Rajeshwari&nbsp;Gupta &amp; Mr.&nbsp;R.K.&nbsp;Gupta</p>
+                     <p class="res reveal">R/o B-59, Ramesh Vihar Colony, Aligarh</p></div>
+                   <div class="fam"><div class="who reveal">Parth</div>
+                     <p class="reveal">S/o Mrs.&nbsp;Renu&nbsp;Saluja &amp; Mr.&nbsp;Praveen&nbsp;Saluja</p>
+                     <p class="res reveal">R/o Ashok Nagar, New Delhi</p></div>
+                   <div class="credits">
+                     <div class="reveal"><h4>Welcome by</h4><p>Sangeeta–Vinod Gupta<br>Poonam–Shailesh Gupta</p></div>
+                     <div class="reveal"><h4>With best compliments from</h4><p>Prateek, Shivangi, Palak,<br>Shobhit, Shaurya, Siddi</p></div>
+                   </div>`,
+          rsvpContacts: ["Shailesh Kumar Gupta", "Vinod Gupta", "Pramod Gupta"] },
   },
 };
 // Layout fine-tuning saved from edit mode (open the site with ?edit, adjust, press "Copy layout", paste here)
@@ -454,6 +496,12 @@ const EVENTS = GROUP.events.map(k => ({ key: k, ...CONFIG.events[k] }));
 document.getElementById("hero-date").textContent = GROUP.hero;
 document.getElementById("invite-when").innerHTML = GROUP.when;
 document.getElementById("invite-lead").textContent = GROUP.lead;
+if (GROUP.invite) { const inv = document.querySelector(".swans .inner"); inv.innerHTML = GROUP.invite; inv.classList.add("host-mode"); }
+if (GROUP.families) { const f = document.getElementById("families"); f.innerHTML = GROUP.families; f.hidden = false; }
+if (GROUP.rsvpContacts) {
+  const c = document.getElementById("rsvp-contacts");
+  c.innerHTML = `<h4>R.S.V.P.</h4><p>${GROUP.rsvpContacts.join("<br>")}</p>`; c.hidden = false;
+}
 document.getElementById("foot-when").textContent = GROUP.footer;
 document.querySelectorAll("[data-bind]").forEach(el => { const v = CONFIG[el.dataset.bind]; if (v) el.textContent = v; });
 
@@ -582,7 +630,7 @@ function splitWords(el){
   })(el);
   el.classList.remove("reveal"); el.classList.add("words");
 }
-document.querySelectorAll("main .h-section, .fr-title, .ev-name, .ty-1, .ty-num, .ty-2, .lead, .swans .person, .story-text p, footer .names")
+document.querySelectorAll("main .h-section, .fr-title, .ev-name, .ty-1, .ty-num, .ty-2, .lead, .swans .person, .swans .occasion, .swans .first, .fam .who, .story-text p, footer .names")
   .forEach(splitWords);
 // small labels move less, images pop gently
 document.querySelectorAll(".reveal").forEach(el => {
