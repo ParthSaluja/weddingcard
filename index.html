@@ -255,6 +255,10 @@
 
   /* ---------- rsvp ---------- */
   .rsvp .env{width:170px;margin:0 auto -6px;transform:rotate(-4deg)}
+  .uni{margin:0 auto 18px}
+  .uni img{width:min(170px,46vw);margin:0 auto;rotate:-5deg;filter:drop-shadow(0 6px 10px rgba(60,50,30,.18))}
+  .uni figcaption{margin-top:10px;font-style:italic;font-size:1.05rem;color:var(--ink)}
+  .uni .uni-name{font-family:var(--script);font-style:normal;font-size:1.9rem;color:#8f6d3c;margin-right:4px;vertical-align:-3px}
   form{margin-top:28px;text-align:left}
   .field{margin-bottom:22px}
   .field > label, .field legend{display:block;font-size:1.02rem;margin-bottom:8px;color:var(--ink)}
@@ -396,7 +400,10 @@
 
   <!-- =============== RSVP =============== -->
   <section class="rsvp pad center" id="rsvp">
-    <img class="env reveal" src="assets/envelope.webp" alt="" loading="lazy">
+    <figure class="uni reveal">
+      <img src="assets/uni.webp" alt="Uni, our dog, in an embroidered patch" width="560" height="560" loading="lazy">
+      <figcaption><span class="uni-name">Uni</span> is personally checking every reply</figcaption>
+    </figure>
     <p class="eyebrow t-label reveal" style="margin-top:10px">Will you join us?</p>
     <h2 class="h-section reveal d1">RSVP</h2>
     <div class="rule"></div>
