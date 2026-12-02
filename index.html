@@ -100,13 +100,17 @@
     border-width:calc(var(--s)*640) calc(var(--s)*150) calc(var(--s)*690) calc(var(--s)*150);
     border-image:url(assets/hero-swans.webp) 640 150 690 150 fill / calc(var(--s)*640) calc(var(--s)*150) calc(var(--s)*690) calc(var(--s)*150) stretch stretch}
   .swans .inner{min-height:calc(var(--s)*590);display:flex;flex-direction:column;justify-content:center;
-    text-align:center;margin:calc(var(--s)*200) 0 calc(var(--s)*-40);padding:0 4px}
+    text-align:center;margin:calc(var(--s)*235) 0 calc(var(--s)*30);padding:0 18px}
+  /* hierarchy: names lead, invitation lines support, date closes */
   .swans .eyebrow{font-size:.74rem;letter-spacing:.14em}
-  .swans .h-section{font-size:clamp(2.1rem,9.5vw,2.6rem);margin-top:6px}
-  .swans .lead{font-style:italic;font-size:1.12rem;color:var(--ink)}
-  .swans .person{font-size:clamp(1.45rem,6.6vw,1.75rem);font-weight:600;color:var(--sage-deep);line-height:1.15}
-  .swans .amp{font-family:var(--script);font-size:2rem;color:var(--rose);line-height:1.1}
-  .swans .when{margin-top:12px}
+  .swans .h-section{font-size:clamp(1.55rem,7vw,1.85rem);font-weight:500;margin-top:10px}
+  .swans .lead{font-style:italic;font-size:1.08rem;color:var(--ink);margin-top:2px}
+  .swans .names-block{margin-top:16px}
+  .swans .person{font-family:var(--script);font-weight:400;font-size:clamp(1.95rem,8.8vw,2.4rem);color:var(--sage-deep);line-height:1.15}
+  .swans .amp{font-style:italic;font-size:1.7rem;font-weight:600;color:#8f6d3c;line-height:1;margin:0}
+  .swans .rule{margin:16px auto 10px}
+  .swans .when-date{font-size:1.12rem;font-weight:600;color:var(--ink);letter-spacing:.02em}
+  .swans .when-city{margin-top:4px}
 
   /* ---------- countdown ---------- */
   .countdown{background:url(assets/countdown-frame.webp) center top/100% auto no-repeat;aspect-ratio:1072/1920;
@@ -300,12 +304,14 @@
         <p class="eyebrow reveal">Together with their families</p>
         <h2 class="h-section reveal d1">You're Invited</h2>
         <p class="lead reveal d1" id="invite-lead">to celebrate the wedding of</p>
-        <div class="reveal d2" style="margin-top:10px">
+        <div class="names-block">
           <div class="person">Rishika Kaushal</div>
-          <div class="amp">&amp;</div>
+          <div class="amp reveal">&amp;</div>
           <div class="person">Parth Saluja</div>
         </div>
-        <p class="eyebrow when reveal d3" id="invite-when">25 &amp; 26 January 2027<br>Delhi</p>
+        <div class="rule reveal"></div>
+        <p class="when-date reveal" id="invite-date">25 &amp; 26 January 2027</p>
+        <p class="eyebrow when-city reveal" id="invite-city">Delhi</p>
       </div>
     </div>
   </section>
@@ -511,7 +517,7 @@ const params = new URLSearchParams(location.search);
 const GROUP = CONFIG.groups[params.get("g")] || CONFIG.groups.cw;
 const EVENTS = GROUP.events.map(k => ({ key: k, ...CONFIG.events[k] }));
 document.getElementById("hero-date").textContent = GROUP.hero;
-document.getElementById("invite-when").innerHTML = GROUP.when;
+{ const [d, c] = GROUP.when.split("<br>"); document.getElementById("invite-date").innerHTML = d; document.getElementById("invite-city").innerHTML = c || ""; }
 document.getElementById("invite-lead").textContent = GROUP.lead;
 if (GROUP.invite) { const inv = document.querySelector(".swans .inner"); inv.innerHTML = GROUP.invite; inv.classList.add("host-mode"); }
 if (GROUP.families) { const f = document.getElementById("families"); f.innerHTML = GROUP.families; f.hidden = false; }
