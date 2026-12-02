@@ -534,7 +534,7 @@ const CONFIG = {
       start: "2027-01-17T19:00:00+05:30", hours: 4, dress: "Regal & traditional Indian" },
   },
   // Guest links (readable):  …/weddingcard/?invite=cocktail   (no ?invite = Delhi cocktail + wedding)
-  //   delhi · cocktail · wedding · aligarh · aligarh-wedding      (old ?g=cw / c / s still work)
+  //   delhi · cocktail · wedding · aligarh · aligarh-wedding · all      (old ?g=cw / c / s still work)
   groups: {
     "delhi": { label: "Delhi · Cocktail + Wedding", events: ["cocktail", "wedding"], when: "25 &amp; 26 January 2027<br>Delhi", hero: "January 26, 2027",
           footer: "25 · 26 January 2027 · Delhi", countdown: "wedding", lead: "to celebrate the wedding of" },
@@ -550,8 +550,13 @@ const CONFIG = {
           hero: "17 &amp; 26 January 2027", footer: "17 January · Aligarh  ·  26 January · Delhi", countdown: "sagan", lead: "to celebrate the wedding of",
           invite: aligarhInvite("17 January 2027 · Aligarh", "26 January 2027 · Delhi", true), families: ALIGARH_FAMILIES,
           rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a" },
+    "all": { label: "All three · Sagan + Cocktail + Wedding", events: ["sagan", "cocktail", "wedding"],
+          when: "17 January 2027 · Aligarh<br>25 &amp; 26 January 2027 · Delhi", hero: "17, 25 &amp; 26 January 2027",
+          footer: "17 January · Aligarh  ·  25 & 26 January · Delhi", countdown: "sagan", lead: "to celebrate the wedding of",
+          invite: aligarhInvite("17 January 2027 · Aligarh", "25 &amp; 26 January 2027 · Delhi", true), families: ALIGARH_FAMILIES,
+          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a" },
   },
-  aliases: { cw: "delhi", c: "cocktail", w: "wedding", s: "aligarh", sw: "aligarh-wedding" },
+  aliases: { cw: "delhi", c: "cocktail", w: "wedding", s: "aligarh", sw: "aligarh-wedding", scw: "all" },
 };
 // Layout fine-tuning saved from edit mode (open the site with ?edit, adjust, press "Copy layout", paste here)
 const LAYOUT = {"wedding-arch": {"x": 0, "y": 0, "s": 1.12}};
@@ -669,7 +674,10 @@ EVENTS.forEach(ev => {
 });
 if (!EVENTS.some(ev => ev.dress)) document.querySelector(".dress").style.display = "none";
 if (GROUP.events.includes("sagan")) document.querySelector(".ten-years").remove();   // no "10 years" line on Aligarh invites
-if (new Set(EVENTS.map(ev => ev.dress).filter(Boolean)).size < 2) document.getElementById("dc-lead").style.display = "none";
+{ const moods = new Set(EVENTS.map(ev => ev.dress).filter(Boolean)).size, n = ["", "One", "Two", "Three", "Four"];
+  const lead = document.getElementById("dc-lead");
+  if (moods < 2) lead.style.display = "none";
+  else lead.textContent = `${n[EVENTS.length]} celebrations, ${n[moods].toLowerCase()} moods.`; }
 if (EVENTS.length === 1) document.getElementById("ev-legend").parentElement.style.display = "none";
 
 // ---------- countdown ----------
