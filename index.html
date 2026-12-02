@@ -253,10 +253,13 @@
   .edit-out textarea{flex:1;font:12px/1.4 ui-monospace,monospace}
 
   /* ---------- story ---------- */
-  .story-frame{position:relative;width:92%;margin:0 auto}
+  /* story frame as a 9-slice panel so it grows with the text (bow + corners stay intact) */
+  .story-frame{--s:calc(min(100vw,480px) * .96 / 1288);width:96%;margin:0 auto;border-style:solid;
+    border-width:calc(var(--s)*420) calc(var(--s)*200) calc(var(--s)*450) calc(var(--s)*200);
+    border-image:url(assets/story-frame.webp) 420 200 450 200 fill / calc(var(--s)*420) calc(var(--s)*200) calc(var(--s)*450) calc(var(--s)*200) stretch stretch}
   .story-frame img{width:100%}
-  .story-text{position:absolute;inset:16% 17% 15%;display:flex;flex-direction:column;justify-content:center;text-align:center}
-  .story-text p{font-size:1.04rem;margin-top:10px;color:var(--ink)}
+  .story-text{display:flex;flex-direction:column;justify-content:center;text-align:center;margin:calc(var(--s)*-150) 0 calc(var(--s)*-20);padding:0 calc(var(--s)*60)}
+  .story-text p{font-size:1rem;line-height:1.5;margin-top:10px;color:var(--ink)}
   .story-text .eyebrow{font-size:.78rem;margin-top:0}
   .story-text .sign{font-family:var(--script);font-size:1.9rem;color:var(--sage-deep);margin-top:14px;line-height:1}
 
@@ -402,13 +405,13 @@
   <!-- =============== OUR STORY (placeholder copy) =============== -->
   <section class="story" style="padding:30px 0 50px">
     <div class="story-frame reveal">
-      <img src="assets/story-frame.webp" alt="" loading="lazy">
       <div class="story-text" data-edit="story-text">
         <p class="eyebrow t-label">How it began</p>
         <h2 class="h-section" style="font-size:clamp(2.2rem,10vw,2.6rem)">Our Story</h2>
         <div class="rule"></div>
-        <p class="italic">[Placeholder] Two or three lines about how you met, the proposal, or what you're most excited about.</p>
-        <p class="italic">We can't wait to celebrate the beginning of forever with the people we love most.</p>
+        <p class="italic">It began when we held hands in our college corridor and made one quiet promise: to never look back.</p>
+        <p class="italic">Through every high and low, the last ten years felt easier because we had each other.</p>
+        <p class="italic">As we look back, our hearts hold a special place for the friends and family who walked this beautiful journey with us.</p>
         <div class="sign reveal">Rishika &amp; Parth</div>
       </div>
     </div>
@@ -520,7 +523,7 @@ const CONFIG = {
       day: "Sunday", date: "17 January 2027", timeLine: "Dinner · 7:00 PM onwards", time: "7:00 PM onwards",
       venue: "Ekta Farms", address: "Padiyawali, Opp. DPS Junior Wing, Agra Road", city: "Aligarh",
       map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Ekta Farms, Padiyawali, Opp. DPS Junior Wing, Agra Road, Aligarh"),
-      start: "2027-01-17T19:00:00+05:30", hours: 4, dress: "" },
+      start: "2027-01-17T19:00:00+05:30", hours: 4, dress: "Regal & traditional Indian" },
   },
   // Guest links (readable):  …/weddingcard/?invite=cocktail   (no ?invite = Delhi cocktail + wedding)
   //   delhi · cocktail · wedding · aligarh · aligarh-wedding      (old ?g=cw / c / s still work)
@@ -658,7 +661,7 @@ EVENTS.forEach(ev => {
 });
 if (!EVENTS.some(ev => ev.dress)) document.querySelector(".dress").style.display = "none";
 if (GROUP.events.includes("sagan")) document.querySelector(".ten-years").remove();   // no "10 years" line on Aligarh invites
-if (EVENTS.filter(ev => ev.dress).length < 2) document.getElementById("dc-lead").style.display = "none";
+if (new Set(EVENTS.map(ev => ev.dress).filter(Boolean)).size < 2) document.getElementById("dc-lead").style.display = "none";
 if (EVENTS.length === 1) document.getElementById("ev-legend").parentElement.style.display = "none";
 
 // ---------- countdown ----------
