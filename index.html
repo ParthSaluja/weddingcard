@@ -429,14 +429,6 @@
           <label for="f-guests">Number of guests (including you)</label>
           <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
         </div>
-        <fieldset class="field">
-          <legend>Meal preference</legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="meal" value="veg" checked><span>Vegetarian</span></label>
-            <label class="opt"><input type="radio" name="meal" value="jain"><span>Jain</span></label>
-            <label class="opt"><input type="radio" name="meal" value="nonveg"><span>Non-vegetarian</span></label>
-          </div>
-        </fieldset>
       </div>
       <div class="field">
         <label for="f-msg">A message for the couple</label>
@@ -675,7 +667,7 @@ form.addEventListener("submit", async e => {
     invite: GROUP.label, name: fd.get("name").trim(), phone: (fd.get("phone") || "").trim(),
     attending: yes ? "Yes" : "No",
     events: yes ? (EVENTS.length === 1 ? EVENTS[0].name : fd.getAll("events").join(", ")) : "",
-    guests: yes ? fd.get("guests") : "", meal: yes ? fd.get("meal") : "",
+    guests: yes ? fd.get("guests") : "", meal: "",          // meal question removed; kept blank so Sheet columns stay aligned
     message: (fd.get("message") || "").trim(), website: fd.get("website") || ""
   });
   if (!CONFIG.rsvpEndpoint) { showError("RSVP isn't connected yet. Please reply to the family directly for now."); return; }
