@@ -641,6 +641,7 @@ EVENTS.forEach(ev => {
   evOpts.insertAdjacentHTML("beforeend", `<label class="opt"><input type="checkbox" name="events" value="${ev.name}" checked><span>${ev.name}</span></label>`);
 });
 if (!EVENTS.some(ev => ev.dress)) document.querySelector(".dress").style.display = "none";
+if (GROUP.events.includes("sagan")) document.querySelector(".ten-years").remove();   // no "10 years" line on Aligarh invites
 if (EVENTS.filter(ev => ev.dress).length < 2) document.getElementById("dc-lead").style.display = "none";
 if (EVENTS.length === 1) document.getElementById("ev-legend").parentElement.style.display = "none";
 
