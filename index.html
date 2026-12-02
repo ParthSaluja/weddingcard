@@ -272,6 +272,10 @@
   .submit{width:100%;margin-top:6px;padding:15px}
   .thanks{text-align:center;padding:30px 10px}
   .thanks .script{font-size:2.6rem;color:var(--rose)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .form-error{margin-top:12px;color:#9b3b3b;font-size:1rem;text-align:center}
+  .submit:disabled{opacity:.6;cursor:progress}
+  .link-btn{margin-top:14px;background:none;border:0;font:inherit;font-size:.95rem;color:var(--sage-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
   /* ---------- footer ---------- */
   footer{background:var(--sage);color:var(--ivory);text-align:center;padding:70px 24px 110px;position:relative;overflow:hidden}
@@ -438,11 +442,14 @@
         <label for="f-msg">A message for the couple</label>
         <textarea id="f-msg" name="message" rows="4" placeholder="Share a wish or a blessing…"></textarea>
       </div>
-      <button class="btn solid submit" type="submit">Send RSVP</button>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn solid submit" type="submit" id="rsvp-send">Send RSVP</button>
+      <p class="form-error" id="rsvp-error" role="alert" hidden></p>
     </form>
     <div class="thanks hidden" id="thanks">
       <div class="script">Thank you!</div>
       <p class="muted italic">Your reply has been received. We can't wait to celebrate with you.</p>
+      <button class="link-btn" type="button" id="rsvp-again">Reply for someone else</button>
     </div>
   </section>
 
@@ -459,6 +466,7 @@
 const CONFIG = {
   bride: "Rishika", groom: "Parth",
   rsvpBy: "10 January 2027",                         // placeholder: change to your real deadline
+  rsvpEndpoint: "",                                  // Google Apps Script web-app URL (see setup/RSVP_SETUP.md)
   events: {
     cocktail: { name: "Cocktail", title: "The<br>Cocktail", style: "frame", icon: "icon-coupe",
       day: "Monday", date: "25 January 2027", timeLine: "Cocktails · 7:00 PM onwards", time: "7:00 PM onwards",
@@ -476,11 +484,11 @@ const CONFIG = {
   },
   // which events each guest link shows:  …/weddingcard/?g=c  etc.  (no ?g = both Delhi events)
   groups: {
-    cw: { events: ["cocktail", "wedding"], when: "25 &amp; 26 January 2027<br>Delhi", hero: "January 26, 2027",
+    cw: { label: "Delhi · Cocktail + Wedding", events: ["cocktail", "wedding"], when: "25 &amp; 26 January 2027<br>Delhi", hero: "January 26, 2027",
           footer: "25 · 26 January 2027 · Delhi", countdown: "wedding", lead: "to celebrate the wedding of" },
-    c:  { events: ["cocktail"], music: "assets/music-cocktail.m4a", when: "25 January 2027<br>Delhi", hero: "January 25, 2027",
+    c:  { label: "Delhi · Cocktail", events: ["cocktail"], music: "assets/music-cocktail.m4a", when: "25 January 2027<br>Delhi", hero: "January 25, 2027",
           footer: "25 January 2027 · Delhi", countdown: "cocktail", lead: "to celebrate the wedding of" },
-    s:  { events: ["sagan"], when: "17 January 2027<br>Aligarh", hero: "January 17, 2027",
+    s:  { label: "Aligarh · Sagan", events: ["sagan"], when: "17 January 2027<br>Aligarh", hero: "January 17, 2027",
           footer: "17 January 2027 · Aligarh", countdown: "sagan", lead: "to celebrate the Sagan ceremony of",
           // wording and names from the printed Aligarh card
           invite: `<p class="host reveal">Mrs.&nbsp;Vinita&nbsp;Gupta &amp; Mr.&nbsp;Santosh&nbsp;Kumar&nbsp;Gupta</p>
@@ -652,17 +660,38 @@ function applyLayout(){
 }
 applyLayout();
 
-// rsvp (draft: no backend yet)
-const form = document.getElementById("rsvp-form");
+// ---------- RSVP: sends each reply to the Google Sheet (Apps Script web app) ----------
+const form = document.getElementById("rsvp-form"), sendBtn = document.getElementById("rsvp-send"),
+      errEl = document.getElementById("rsvp-error"), thanks = document.getElementById("thanks");
 form.addEventListener("change", e => {
   if (e.target.name === "attending") document.getElementById("if-yes").classList.toggle("hidden", e.target.value !== "yes");
 });
-form.addEventListener("submit", e => {
-  e.preventDefault();
-  if (!form.name.value.trim() || !form.attending.value) { form.reportValidity(); return; }
-  const data = Object.fromEntries(new FormData(form)); data.events = new FormData(form).getAll("events");
-  console.log("RSVP (draft, not sent anywhere):", data);
-  form.classList.add("hidden"); document.getElementById("thanks").classList.remove("hidden");
+function showError(msg){ errEl.textContent = msg; errEl.hidden = !msg; }
+form.addEventListener("submit", async e => {
+  e.preventDefault(); showError("");
+  if (!form.name.value.trim() || !form.attending.value) { form.reportValidity(); if (!form.attending.value) showError("Please let us know if you'll be joining us."); return; }
+  const fd = new FormData(form), yes = fd.get("attending") === "yes";
+  const body = new URLSearchParams({
+    invite: GROUP.label, name: fd.get("name").trim(), phone: (fd.get("phone") || "").trim(),
+    attending: yes ? "Yes" : "No",
+    events: yes ? (EVENTS.length === 1 ? EVENTS[0].name : fd.getAll("events").join(", ")) : "",
+    guests: yes ? fd.get("guests") : "", meal: yes ? fd.get("meal") : "",
+    message: (fd.get("message") || "").trim(), website: fd.get("website") || ""
+  });
+  if (!CONFIG.rsvpEndpoint) { showError("RSVP isn't connected yet. Please reply to the family directly for now."); return; }
+  sendBtn.disabled = true; sendBtn.textContent = "Sending…";
+  try {
+    // Apps Script doesn't answer CORS preflights, so send a simple form post; the reply is opaque but the row is written
+    await fetch(CONFIG.rsvpEndpoint, { method: "POST", mode: "no-cors", body });
+    form.classList.add("hidden"); thanks.classList.remove("hidden");
+    thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (err) {
+    showError("Couldn't send your reply. Please check your connection and try again.");
+  } finally { sendBtn.disabled = false; sendBtn.textContent = "Send RSVP"; }
+});
+document.getElementById("rsvp-again").addEventListener("click", () => {
+  form.reset(); document.getElementById("if-yes").classList.add("hidden");
+  thanks.classList.add("hidden"); form.classList.remove("hidden"); form.name.focus();
 });
 
 // ---------- background music (default Raga Desh from 0:57; Aligarh link has its own): starts on the opening tap ----------
