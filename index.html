@@ -103,7 +103,7 @@
   .cd-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin-top:26px;margin-bottom:6%}
   .cd{text-align:center}
   .cd .disc{aspect-ratio:1;background:url(assets/medallion.webp) center/contain no-repeat;display:grid;place-items:center}
-  .cd .num{font-size:clamp(1.5rem,7vw,2rem);color:var(--sage-deep);font-weight:600;margin-top:10%;font-variant-numeric:lining-nums tabular-nums}
+  .cd .num{font-size:clamp(1.5rem,7vw,2rem);color:var(--sage-deep);font-weight:600;line-height:1;margin-top:9%;font-variant-numeric:lining-nums tabular-nums}
   .cd .lbl{font-size:.7rem;letter-spacing:.16em;font-weight:600;color:var(--ink-soft);margin-top:4px}
 
   /* ---------- buttons ---------- */
@@ -112,43 +112,60 @@
     padding:12px 16px;border:1px solid var(--sage-deep);color:var(--sage-deep);background:rgba(251,248,241,.75);border-radius:999px;text-decoration:none;cursor:pointer}
   .btn.solid{background:var(--sage-deep);color:#fbf8f1;border-color:var(--sage-deep)}
 
-  /* ---------- 25th: cocktail inside the floral arch, full screen ---------- */
-  .cocktail{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:10px 0}
-  .arch-box{position:relative;width:100%;aspect-ratio:1072/1920;max-height:100svh;
-    background:url(assets/floral-arch.webp) center/contain no-repeat}
-  .arch-in{position:absolute;left:21%;right:21%;top:33%;bottom:7%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .arch-in .icon{width:min(78px,21vw);margin-bottom:6px}
-  .ev-day{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#9a5966}
-  .ev-date{font-size:1.1rem;font-weight:600;letter-spacing:.06em;color:var(--ink)}
-  .on-art .btn{text-shadow:none}
-  .ev-name{font-family:var(--script);font-size:clamp(2.7rem,12vw,3.4rem);color:var(--sage-deep);line-height:1.1;margin-top:4px}
-  .ev-time{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);margin-top:4px}
-  .ev-venue{font-style:italic;font-size:1.2rem;color:var(--ink);line-height:1.25;margin-top:6px}
-  .ev-city{font-size:.95rem;color:var(--ink-soft)}
-  .arch-in .btn{min-width:0;width:100%;max-width:220px;padding:11px 10px;font-size:.74rem;letter-spacing:.12em}
-
-  /* ---------- 26th: wedding inside the embroidered frame ---------- */
-  .wedding{--s:calc(min(100vw,480px) / 1072);padding-top:24px}
+  /* ---------- event in the embroidered scroll frame (format of the demo's "Ceremony & Reception") ---------- */
+  .ev-frame{--s:calc(min(100vw,480px) / 1072);padding-top:24px}
   .frame{border-style:solid;
     border-width:calc(var(--s)*480) calc(var(--s)*215) calc(var(--s)*560) calc(var(--s)*215);
     border-image:url(assets/celebrations-frame.webp) 480 215 560 215 fill / calc(var(--s)*480) calc(var(--s)*215) calc(var(--s)*560) calc(var(--s)*215) stretch stretch;
     text-align:center}
-  .frame-inner{margin:calc(var(--s)*10) -6px calc(var(--s)*-260)}
+  .frame-inner{margin:calc(var(--s)*-250) -10px calc(var(--s)*-300);min-height:calc(var(--s)*1430);display:flex;flex-direction:column;justify-content:center}
+  .fr-title{font-size:clamp(2rem,9vw,2.5rem);line-height:1.05}
+  .fr-venue{font-size:clamp(1.45rem,6.4vw,1.75rem);font-weight:600;color:var(--sage-deep);line-height:1.15;margin-top:14px}
+  .fr-city{margin-top:4px}
+  .fr-date{font-style:italic;font-size:1.08rem;color:var(--ink);margin-top:12px}
+  .fr-time{font-size:1.05rem;color:var(--ink);margin-top:6px}
+  .fr-links{display:flex;flex-direction:column;align-items:center;margin-top:4px}
+  .fr-link{display:inline-flex;align-items:center;gap:8px;padding:10px 4px 6px;font-size:.86rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--sage-deep);text-decoration:none;border-bottom:1px solid rgba(176,141,87,.7)}
+  .fr-link svg{width:15px;height:15px;flex:none}
+  .hang{display:block;width:100%;margin-top:-2px;pointer-events:none}
+
+  /* ---------- event inside the floral arch (larger, full screen) ---------- */
+  .ev-arch{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:9% 0;overflow:hidden}
+  .arch-box{position:relative;width:100%;aspect-ratio:1072/1920}
+  .arch-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:auto}
+  .arch-in{position:absolute;left:16%;right:16%;top:31%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .arch-in .icon{width:min(80px,21vw);margin-bottom:6px}
+  .ev-day{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#9a5966}
+  .ev-name{font-family:var(--script);font-size:clamp(2.7rem,12.5vw,3.5rem);color:var(--sage-deep);line-height:1.1;margin-top:4px}
+  .ev-time{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);margin-top:4px}
+  .ev-venue{font-style:italic;font-size:1.2rem;color:var(--ink);line-height:1.25;margin-top:6px}
+  .ev-city{font-size:.95rem;color:var(--ink-soft)}
   .big-date{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 2px}
   .big-date .num{font-size:3.4rem;font-weight:500;line-height:1;color:var(--sage-deep);padding:0 12px;border-left:1px solid var(--gold);border-right:1px solid var(--gold)}
-  .big-date .side{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);width:5.2em}
+  .big-date .side{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);width:5.4em}
   .big-date .side:first-child{text-align:right}.big-date .side:last-child{text-align:left}
-  .frame .icon{width:min(70px,19vw);margin:0 auto 4px}
-  .frame .btn{min-width:0;width:100%;max-width:220px;padding:11px 10px;font-size:.74rem;letter-spacing:.12em}
+  .arch-in .btn{min-width:0;width:100%;max-width:240px;padding:11px 10px;font-size:.76rem;letter-spacing:.12em}
+  .on-art .btn{text-shadow:none}
 
-  /* ---------- dress code: hanging wisteria starts right where the frame ends, heading tucked behind it ---------- */
-  .dress{padding-bottom:64px;margin-top:-2px}
-  .dress .curtain{position:relative;z-index:2;width:100%;pointer-events:none}
-  .dress .dress-head{position:relative;z-index:1;margin-top:-30%}
+  /* ---------- dress code ---------- */
+  .dress{padding:40px 28px 64px}
   .dress .h-section{font-size:clamp(2.4rem,11vw,3rem)}
   .dress .guests{width:100%;margin-top:22px}
   .dc-list{list-style:none;margin:22px auto 0;max-width:360px}
   .dc-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(176,141,87,.3);font-size:1.05rem}
+
+  /* ---------- layout edit mode (?edit) ---------- */
+  body.edit .reveal{opacity:1!important;transform:none!important}
+  body.edit [data-edit]{outline:1px dashed rgba(77,91,71,.55);outline-offset:2px;cursor:grab}
+  body.edit [data-edit].sel{outline:2px solid #c0392b;touch-action:none;cursor:grabbing}
+  .edit-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:100;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;
+    width:min(96vw,470px);padding:8px;background:rgba(40,44,38,.94);color:#fff;border-radius:14px;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+  .edit-bar .nm{flex:1 1 100%;text-align:center;opacity:.9;font-weight:500}
+  .edit-bar button{font:inherit;background:#fff;color:#222;border:0;border-radius:9px;padding:8px 10px;cursor:pointer}
+  .edit-bar button.pri{background:#c9a96e;color:#1d1d1d}
+  .edit-out{position:fixed;inset:10% 6%;z-index:101;background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;font:13px system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .edit-out textarea{flex:1;font:12px/1.4 ui-monospace,monospace}
 
   /* ---------- story ---------- */
   .story-frame{position:relative;width:92%;margin:0 auto}
@@ -188,6 +205,7 @@
   footer .cupid{position:absolute;width:46%;right:-10%;bottom:-18%;opacity:.22}
   footer .names{font-family:var(--script);font-size:clamp(2.3rem,11vw,3rem);line-height:1.1;position:relative}
   footer .eyebrow{color:#fbf8f1;margin-top:12px}
+  footer .cupid,.hang{pointer-events:none}
 
   /* desktop backdrop */
   @media (min-width:600px){ body{background:#e3dccd} }
@@ -211,10 +229,10 @@
   <!-- =============== HERO: intro video, names appear on its last frame =============== -->
   <section class="intro" id="intro" aria-label="Rishika and Parth, 26 January 2027">
     <video id="intro-video" src="assets/intro.mp4" poster="assets/intro-poster.jpg" muted playsinline preload="auto" disablepictureinpicture></video>
-    <div class="names-wrap">
+    <div class="names-wrap" data-edit="hero-names">
       <p class="eyebrow">We're getting married</p>
       <div class="names"><span data-bind="bride">Rishika</span><br><span class="amp">&amp;</span> <span data-bind="groom">Parth</span></div>
-      <div class="date" data-bind="dateShort">January 26, 2027</div>
+      <div class="date" id="hero-date">January 26, 2027</div>
     </div>
     <div class="scroll-hint">Scroll ⌄</div>
   </section>
@@ -222,87 +240,51 @@
   <!-- =============== INVITATION (swans panel) =============== -->
   <section class="swans" aria-label="Invitation">
     <div class="panel">
-      <div class="inner on-art">
+      <div class="inner on-art" data-edit="invite-text">
         <p class="eyebrow reveal">Together with their families</p>
         <h2 class="h-section reveal d1">You're Invited</h2>
-        <p class="lead reveal d1">to celebrate the wedding of</p>
+        <p class="lead reveal d1" id="invite-lead">to celebrate the wedding of</p>
         <div class="reveal d2" style="margin-top:10px">
           <div class="person">Rishika Kaushal</div>
           <div class="amp">&amp;</div>
           <div class="person">Parth Saluja</div>
         </div>
-        <p class="eyebrow when reveal d3">25 &amp; 26 January 2027<br>Delhi</p>
+        <p class="eyebrow when reveal d3" id="invite-when">25 &amp; 26 January 2027<br>Delhi</p>
       </div>
     </div>
   </section>
 
   <!-- =============== COUNTDOWN =============== -->
-  <section class="countdown" aria-label="Countdown">
-    <h2 class="h-section reveal">Countdown</h2>
-    <div class="cd-row reveal d1">
-      <div class="cd"><div class="disc"><span class="num" id="cd-d">000</span></div><div class="lbl">DAYS</div></div>
-      <div class="cd"><div class="disc"><span class="num" id="cd-h">00</span></div><div class="lbl">HOURS</div></div>
-      <div class="cd"><div class="disc"><span class="num" id="cd-m">00</span></div><div class="lbl">MINUTES</div></div>
-      <div class="cd"><div class="disc"><span class="num" id="cd-s">00</span></div><div class="lbl">SECONDS</div></div>
+  <section class="countdown" id="countdown" aria-label="Countdown">
+    <h2 class="h-section reveal" data-edit="cd-title">Countdown</h2>
+    <div class="cd-row reveal d1" data-edit="cd-row">
+      <div class="cd"><div class="disc"><span class="num" data-edit="cd-num" id="cd-d">000</span></div><div class="lbl">DAYS</div></div>
+      <div class="cd"><div class="disc"><span class="num" data-edit="cd-num" id="cd-h">00</span></div><div class="lbl">HOURS</div></div>
+      <div class="cd"><div class="disc"><span class="num" data-edit="cd-num" id="cd-m">00</span></div><div class="lbl">MINUTES</div></div>
+      <div class="cd"><div class="disc"><span class="num" data-edit="cd-num" id="cd-s">00</span></div><div class="lbl">SECONDS</div></div>
     </div>
   </section>
 
-  <!-- =============== 25 JAN: COCKTAIL (floral arch, full screen) =============== -->
-  <section class="cocktail" aria-label="The Cocktail, 25 January">
-    <div class="arch-box">
-      <div class="arch-in on-art">
-        <img class="icon reveal" src="assets/icon-coupe.webp" alt="" loading="lazy">
-        <div class="ev-day reveal">Monday</div>
-        <div class="ev-date reveal">25 January 2027</div>
-        <div class="ev-name reveal d1">The Cocktail</div>
-        <div class="ev-time reveal d1">7:00 PM onwards</div>
-        <div class="ev-venue reveal d2">La Caveria</div>
-        <div class="ev-city reveal d2">Delhi</div>
-        <div class="btns reveal d3" style="width:100%">
-          <a class="btn" data-map="Cocktail" target="_blank" rel="noopener">Open in Maps</a>
-          <a class="btn" data-cal="Cocktail" target="_blank" rel="noopener">Add to Calendar</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- =============== EVENTS (built from CONFIG, filtered by the guest's link) =============== -->
+  <div id="events"></div>
 
-  <!-- =============== 26 JAN: WEDDING (embroidered frame) =============== -->
-  <section class="wedding" aria-label="The Wedding, 26 January">
-    <div class="frame">
-      <div class="frame-inner on-art">
-        <img class="icon reveal" src="assets/icon-rings.webp" alt="" loading="lazy">
-        <div class="ev-name reveal">The Wedding</div>
-        <div class="big-date reveal d1"><span class="side">Tuesday</span><span class="num">26</span><span class="side">January 2027</span></div>
-        <div class="ev-time reveal d1">11:00 AM onwards</div>
-        <div class="ev-venue reveal d2">The Grandeur by Lavanya</div>
-        <div class="ev-city reveal d2">Delhi</div>
-        <div class="btns reveal d3">
-          <a class="btn solid" data-map="Wedding" target="_blank" rel="noopener">Open in Maps</a>
-          <a class="btn solid" data-cal="Wedding" target="_blank" rel="noopener">Add to Calendar</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =============== DRESS CODE (hanging wisteria, heading tucked behind) =============== -->
+  <!-- =============== DRESS CODE =============== -->
   <section class="dress center">
-    <img class="curtain" src="assets/wisteria-curtain.webp" alt="" loading="lazy">
-    <div class="dress-head" style="padding:0 28px">
-      <h2 class="h-section on-art">Dress Code</h2>
+    <img class="divider reveal" src="assets/rosebud-divider.webp" alt="" loading="lazy" style="margin-bottom:30px">
+    <div data-edit="dress-head">
+      <h2 class="h-section reveal">Dress Code</h2>
       <div class="rule"></div>
-      <p class="italic reveal" style="color:var(--ink)">Two celebrations, two moods.</p>
+      <p class="italic reveal" id="dc-lead" style="color:var(--ink)">Two celebrations, two moods.</p>
     </div>
-    <div style="padding:0 28px">
-      <img class="guests reveal d1" src="assets/dresscode-guests.webp" alt="Guests in festive attire" loading="lazy">
-      <ul class="dc-list reveal d2" id="dc"></ul>
-    </div>
+    <img class="guests reveal d1" src="assets/dresscode-guests.webp" alt="Guests in festive attire" loading="lazy">
+    <ul class="dc-list reveal d2" id="dc"></ul>
   </section>
 
   <!-- =============== OUR STORY (placeholder copy) =============== -->
   <section class="story" style="padding:30px 0 50px">
     <div class="story-frame reveal">
       <img src="assets/story-frame.webp" alt="" loading="lazy">
-      <div class="story-text">
+      <div class="story-text" data-edit="story-text">
         <h2 class="h-section" style="font-size:2rem">Our Story</h2>
         <div class="rule"></div>
         <p class="italic">[Placeholder] Two or three lines about how you met, the proposal, or what you're most excited about.</p>
@@ -337,7 +319,7 @@
       </fieldset>
       <div id="if-yes" class="hidden">
         <fieldset class="field">
-          <legend>Which celebrations will you attend?</legend>
+          <legend id="ev-legend">Which celebrations will you attend?</legend>
           <div class="opts" id="ev-opts"></div>
         </fieldset>
         <div class="field">
@@ -368,34 +350,42 @@
   <!-- =============== FOOTER =============== -->
   <footer>
     <img class="cupid" src="assets/cupid.png" alt="">
-    <div class="names reveal">Rishika &amp; Parth</div>
-    <p class="eyebrow reveal d1">25 · 26 January 2027 · Delhi</p>
+    <div class="names reveal" data-edit="foot-names">Rishika &amp; Parth</div>
+    <p class="eyebrow reveal d1" id="foot-when">25 · 26 January 2027 · Delhi</p>
   </footer>
 </main>
 
 <script>
 /* ================= EDIT YOUR DETAILS HERE ================= */
 const CONFIG = {
-  bride: "Rishika", groom: "Parth", i1: "R", i2: "P",
-  dateShort: "January 26, 2027",
-  dateLong: "26 · January · 2027",
-  rsvpBy: "10 January 2027",                      // placeholder: change to your real deadline
-  countdownTo: "2027-01-26T11:00:00+05:30",        // the wedding
-  days: [
-    { day: "Monday", date: "25 January", events: [
-      { name: "Cocktail", time: "7:00 PM onwards", venue: "La Caveria",
-        map: "https://maps.app.goo.gl/Y1UkbXip5Q5m6Rt57",
-        start: "2027-01-25T19:00:00+05:30", hours: 5,
-        icon: "icon-coupe", dress: "Sparkles, sequins & all things shiny" },
-    ]},
-    { day: "Tuesday", date: "26 January", events: [
-      { name: "Wedding", time: "11:00 AM onwards", venue: "The Grandeur by Lavanya",
-        map: "https://maps.app.goo.gl/q7JravT4KvTttbqQ8",
-        start: "2027-01-26T11:00:00+05:30", hours: 8,
-        icon: "icon-rings", dress: "Regal & traditional Indian" },
-    ]},
-  ],
+  bride: "Rishika", groom: "Parth",
+  rsvpBy: "10 January 2027",                         // placeholder: change to your real deadline
+  events: {
+    cocktail: { name: "Cocktail", title: "The<br>Cocktail", style: "frame", icon: "icon-coupe",
+      day: "Monday", date: "25 January 2027", timeLine: "Cocktails · 7:00 PM onwards", time: "7:00 PM onwards",
+      venue: "La Caveria", city: "Delhi", map: "https://maps.app.goo.gl/Y1UkbXip5Q5m6Rt57",
+      start: "2027-01-25T19:00:00+05:30", hours: 5, dress: "Sparkles, sequins & all things shiny" },
+    wedding: { name: "Wedding", title: "The Wedding", style: "arch", icon: "icon-rings",
+      day: "Tuesday", date: "26 January 2027", dayNum: "26", monthYear: "January 2027", time: "11:00 AM onwards",
+      venue: "The Grandeur by Lavanya", city: "Delhi", map: "https://maps.app.goo.gl/q7JravT4KvTttbqQ8",
+      start: "2027-01-26T11:00:00+05:30", hours: 8, dress: "Regal & traditional Indian" },
+    sagan: { name: "Sagan", title: "The<br>Sagan", style: "frame", icon: null,         // PLACEHOLDERS: fill in real details
+      day: "[Day]", date: "[Date TBC]", timeLine: "Sagan · [Time TBC]", time: "[Time TBC]",
+      venue: "[Venue TBC]", city: "Aligarh", map: "",
+      start: null, hours: 4, dress: "[Dress code TBC]" },
+  },
+  // which events each guest link shows:  …/weddingcard/?g=c  etc.  (no ?g = both Delhi events)
+  groups: {
+    cw: { events: ["cocktail", "wedding"], when: "25 &amp; 26 January 2027<br>Delhi", hero: "January 26, 2027",
+          footer: "25 · 26 January 2027 · Delhi", countdown: "wedding", lead: "to celebrate the wedding of" },
+    c:  { events: ["cocktail"], when: "25 January 2027<br>Delhi", hero: "January 25, 2027",
+          footer: "25 January 2027 · Delhi", countdown: "cocktail", lead: "to celebrate the wedding of" },
+    s:  { events: ["sagan"], when: "[Sagan date]<br>Aligarh", hero: "[Sagan date]",
+          footer: "Aligarh", countdown: "sagan", lead: "to celebrate the Sagan ceremony of" },
+  },
 };
+// Layout fine-tuning saved from edit mode (open the site with ?edit, adjust, press "Copy layout", paste here)
+const LAYOUT = {"wedding-arch": {"x": 0, "y": 0, "s": 1.12}};
 /* ========================================================== */
 
 // bind simple text
@@ -425,27 +415,89 @@ vid.addEventListener("error", () => { if (opened) skipToEnd(); });
 cover.addEventListener("click", () => openInvite());
 cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
 
-// dress code list + rsvp options + map / google calendar links
-const dcEl = document.getElementById("dc"), evOpts = document.getElementById("ev-opts");
-const allEvents = CONFIG.days.flatMap(d => d.events);
+// ---------- which guest is this? ----------
+const params = new URLSearchParams(location.search);
+const GROUP = CONFIG.groups[params.get("g")] || CONFIG.groups.cw;
+const EVENTS = GROUP.events.map(k => ({ key: k, ...CONFIG.events[k] }));
+document.getElementById("hero-date").textContent = GROUP.hero;
+document.getElementById("invite-when").innerHTML = GROUP.when;
+document.getElementById("invite-lead").textContent = GROUP.lead;
+document.getElementById("foot-when").textContent = GROUP.footer;
+document.querySelectorAll("[data-bind]").forEach(el => { const v = CONFIG[el.dataset.bind]; if (v) el.textContent = v; });
+
+// ---------- events ----------
 const gstamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-allEvents.forEach(ev => {
-  dcEl.insertAdjacentHTML("beforeend", `<li><span>${ev.name}</span><span>${ev.dress}</span></li>`);
-  evOpts.insertAdjacentHTML("beforeend", `<label class="opt"><input type="checkbox" name="events" value="${ev.name}" checked><span>${ev.name}</span></label>`);
+function calLink(ev){
+  if (!ev.start) return "";
   const st = new Date(ev.start), en = new Date(st.getTime() + ev.hours * 3600e3);
-  const cal = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent(`${ev.name} · ${CONFIG.bride} & ${CONFIG.groom}`)
     + "&dates=" + gstamp(st) + "/" + gstamp(en)
-    + "&location=" + encodeURIComponent(`${ev.venue}, Delhi`)
-    + "&details=" + encodeURIComponent(`${ev.name} of ${CONFIG.bride} & ${CONFIG.groom}\nDress code: ${ev.dress}\nMap: ${ev.map}`);
-  document.querySelectorAll(`[data-map="${ev.name}"]`).forEach(a => a.href = ev.map);
-  document.querySelectorAll(`[data-cal="${ev.name}"]`).forEach(a => a.href = cal);
-});
+    + "&location=" + encodeURIComponent(`${ev.venue}, ${ev.city}`)
+    + "&details=" + encodeURIComponent(`${ev.name} of ${CONFIG.bride} & ${CONFIG.groom}\nDress code: ${ev.dress}${ev.map ? "\nMap: " + ev.map : ""}`);
+}
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+function frameEvent(ev){
+  const cal = calLink(ev);
+  return `<section class="ev-frame" aria-label="${ev.name}">
+    <div class="frame"><div class="frame-inner on-art" data-edit="${ev.key}-text">
+      <h2 class="h-section fr-title reveal">${ev.title}</h2>
+      <div class="rule"></div>
+      <p class="eyebrow reveal">Where we celebrate</p>
+      <h3 class="fr-venue reveal d1">${ev.venue}</h3>
+      <p class="eyebrow fr-city reveal d1">${ev.city}</p>
+      <p class="fr-date reveal d2">${ev.day}, ${ev.date}</p>
+      <p class="fr-time reveal d2">${ev.timeLine}</p>
+      <div class="rule"></div>
+      <div class="fr-links reveal d3">
+        ${ev.map ? `<a class="fr-link" href="${ev.map}" target="_blank" rel="noopener">${PIN}Open in Maps</a>` : ""}
+        ${cal ? `<a class="fr-link" href="${cal}" target="_blank" rel="noopener">${CAL}Add to Calendar</a>` : ""}
+      </div>
+    </div></div>
+    <img class="hang" src="assets/wisteria-curtain.webp" alt="" loading="lazy">
+  </section>`;
+}
+function archEvent(ev){
+  const cal = calLink(ev);
+  return `<section class="ev-arch" aria-label="${ev.name}">
+    <div class="arch-box">
+      <img class="arch-art" data-edit="${ev.key}-arch" src="assets/floral-arch.webp" alt="" loading="lazy">
+      <div class="arch-in on-art" data-edit="${ev.key}-text">
+        ${ev.icon ? `<img class="icon reveal" src="assets/${ev.icon}.webp" alt="" loading="lazy">` : ""}
+        <div class="ev-name reveal">${ev.title}</div>
+        <div class="big-date reveal d1"><span class="side">${ev.day}</span><span class="num">${ev.dayNum}</span><span class="side">${ev.monthYear}</span></div>
+        <div class="ev-time reveal d1">${ev.time}</div>
+        <div class="ev-venue reveal d2">${ev.venue}</div>
+        <div class="ev-city reveal d2">${ev.city}</div>
+        <div class="btns reveal d3" style="width:100%">
+          ${ev.map ? `<a class="btn solid" href="${ev.map}" target="_blank" rel="noopener">Open in Maps</a>` : ""}
+          ${cal ? `<a class="btn solid" href="${cal}" target="_blank" rel="noopener">Add to Calendar</a>` : ""}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+document.getElementById("events").innerHTML = EVENTS.map(ev => ev.style === "arch" ? archEvent(ev) : frameEvent(ev)).join("");
 
-// countdown
-const target = new Date(CONFIG.countdownTo).getTime();
+// ---------- dress code + rsvp options ----------
+const dcEl = document.getElementById("dc"), evOpts = document.getElementById("ev-opts");
+EVENTS.forEach(ev => {
+  dcEl.insertAdjacentHTML("beforeend", `<li><span>${ev.name}</span><span>${ev.dress}</span></li>`);
+  evOpts.insertAdjacentHTML("beforeend", `<label class="opt"><input type="checkbox" name="events" value="${ev.name}" checked><span>${ev.name}</span></label>`);
+});
+if (EVENTS.length === 1) {
+  document.getElementById("dc-lead").style.display = "none";
+  document.getElementById("ev-legend").parentElement.style.display = "none";
+}
+
+// ---------- countdown ----------
+const cdEv = CONFIG.events[GROUP.countdown];
+const target = cdEv && cdEv.start ? new Date(cdEv.start).getTime() : null;
+if (!target) document.getElementById("countdown").style.display = "none";
 const pad = n => String(n).padStart(2, "0");
 function tick(){
+  if (!target) return;
   let s = Math.max(0, Math.floor((target - Date.now()) / 1000));
   document.getElementById("cd-d").textContent = Math.floor(s / 86400);
   document.getElementById("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
@@ -453,6 +505,17 @@ function tick(){
   document.getElementById("cd-s").textContent = pad(s % 60);
 }
 tick(); setInterval(tick, 1000);
+
+// ---------- layout overrides (baked LAYOUT + edit-mode tweaks) ----------
+const EDIT = params.has("edit");
+let layout = Object.assign({}, LAYOUT);
+if (EDIT) { try { Object.assign(layout, JSON.parse(localStorage.getItem("invite-layout") || "{}")); } catch (e) {} }
+const layoutStyle = document.createElement("style"); document.head.appendChild(layoutStyle);
+function applyLayout(){
+  layoutStyle.textContent = Object.entries(layout).map(([k, v]) =>
+    `[data-edit="${k}"]{translate:calc(min(100vw,480px) * ${v.x || 0}) calc(min(100vw,480px) * ${v.y || 0});scale:${v.s || 1}}`).join("\n");
+}
+applyLayout();
 
 // rsvp (draft: no backend yet)
 const form = document.getElementById("rsvp-form");
@@ -477,6 +540,58 @@ function observeReveals(){
 // allow deep links / reduced motion to skip the doors
 if (location.hash === "#open") openInvite(true);
 if (location.hash === "#play") setTimeout(() => openInvite(), 600);   // preview helper: auto-plays the opening
+
+// ---------- edit mode: tap an outlined item, drag to move, A-/A+ to resize, then "Copy layout" ----------
+if (EDIT) {
+  openInvite(true);
+  document.body.classList.add("edit");
+  const bar = document.createElement("div"); bar.className = "edit-bar";
+  bar.innerHTML = `<div class="nm">Edit mode: tap an outlined item, then drag it</div>
+    <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
+    <button data-a="reset">Reset item</button><button data-a="copy" class="pri">Copy layout</button>
+    <button data-a="clear">Reset all</button>`;
+  document.body.appendChild(bar);
+  const nm = bar.querySelector(".nm");
+  let sel = null, drag = null;
+  const pw = () => Math.min(innerWidth, 480);
+  const save = () => { localStorage.setItem("invite-layout", JSON.stringify(layout)); applyLayout(); };
+  const cur = k => (layout[k] = layout[k] || { x: 0, y: 0, s: 1 });
+  function select(el){
+    document.querySelectorAll(".sel").forEach(e => e.classList.remove("sel"));
+    sel = el ? el.dataset.edit : null;
+    if (el) document.querySelectorAll(`[data-edit="${sel}"]`).forEach(e => e.classList.add("sel"));
+    nm.textContent = sel ? `Selected: ${sel}  (drag to move)` : "Edit mode: tap an outlined item, then drag it";
+  }
+  document.addEventListener("click", e => { if (!e.target.closest(".edit-bar,.edit-out")) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("pointerdown", e => {
+    if (e.target.closest(".edit-bar,.edit-out")) return;
+    const el = e.target.closest("[data-edit]"); if (!el) return;
+    if (el.dataset.edit !== sel) { select(el); return; }
+    const v = cur(sel); drag = { x0: e.clientX, y0: e.clientY, vx: v.x, vy: v.y }; e.preventDefault();
+  });
+  document.addEventListener("pointermove", e => {
+    if (!drag || !sel) return; const v = cur(sel);
+    v.x = +(drag.vx + (e.clientX - drag.x0) / pw()).toFixed(4);
+    v.y = +(drag.vy + (e.clientY - drag.y0) / pw()).toFixed(4); applyLayout();
+  });
+  document.addEventListener("pointerup", () => { if (drag) { drag = null; save(); } });
+  bar.addEventListener("click", e => {
+    const a = e.target.dataset.a; if (!a) return;
+    if ((a === "smaller" || a === "bigger" || a === "reset") && !sel) { nm.textContent = "Tap an outlined item first"; return; }
+    if (a === "smaller") { cur(sel).s = +(cur(sel).s * 0.95).toFixed(3); save(); }
+    if (a === "bigger")  { cur(sel).s = +(cur(sel).s * 1.05).toFixed(3); save(); }
+    if (a === "reset")   { delete layout[sel]; if (LAYOUT[sel]) layout[sel] = { ...LAYOUT[sel] }; save(); }
+    if (a === "clear")   { if (confirm("Reset every adjustment?")) { layout = Object.assign({}, LAYOUT); save(); } }
+    if (a === "copy") {
+      const txt = JSON.stringify(layout, null, 1);
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(() => {});
+      const box = document.createElement("div"); box.className = "edit-out";
+      box.innerHTML = `<b>Layout copied. Send this to Claude:</b><textarea readonly></textarea><button>Close</button>`;
+      box.querySelector("textarea").value = txt; box.querySelector("button").onclick = () => box.remove();
+      document.body.appendChild(box); box.querySelector("textarea").select();
+    }
+  });
+}
 </script>
 </body>
 </html>
