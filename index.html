@@ -74,9 +74,22 @@
   .cover img{width:100%;max-width:480px;height:100%;object-fit:cover}
   .cover.open{opacity:0;pointer-events:none}
   .cover.gone{display:none}
-  .tap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.92);pointer-events:none;
-    font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.4);animation:breathe 2.8s ease-in-out infinite}
-  @keyframes breathe{50%{opacity:.5}}
+  /* "tap to open": gold ripple on the wax seal + an ivory plaque label */
+  .seal-ring{position:absolute;left:50%;top:48.9%;width:22dvh;height:22dvh;border-radius:50%;pointer-events:none;
+    translate:calc(-50% + .86dvh) -50%;border:3px solid #e4c47e;box-shadow:0 0 22px rgba(228,196,126,.75), inset 0 0 12px rgba(228,196,126,.4);
+    animation:ripple 2.2s ease-out infinite}
+  .seal-ring.r2{animation-delay:1.1s}
+  @keyframes ripple{0%{transform:scale(.95);opacity:0}12%{opacity:1}55%{opacity:.75}100%{transform:scale(1.5);opacity:0}}
+  .tap{position:absolute;left:50%;bottom:calc(10% + env(safe-area-inset-bottom));translate:-50% 0;pointer-events:none;
+    display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:13px 24px;
+    background:rgba(251,247,238,.95);color:#5a4523;font-size:.86rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    border:1px solid #b08d57;border-radius:2px;box-shadow:inset 0 0 0 3px rgba(251,247,238,.95), inset 0 0 0 4px rgba(176,141,87,.6), 0 6px 18px rgba(30,40,25,.25);
+    animation:bob 2.4s ease-in-out infinite}
+  .tap svg{width:18px;height:18px;flex:none}
+  .tap::before,.tap::after{content:"";position:absolute;top:50%;width:7px;height:7px;background:#b08d57;transform:translateY(-50%) rotate(45deg)}
+  .tap::before{left:-4px}.tap::after{right:-4px}
+  @keyframes bob{50%{transform:translateY(-5px)}}
+  .cover.open .seal-ring,.cover.open .tap{animation:none;opacity:0;transition:opacity .2s ease-out}
 
   /* ---------- hero: intro video (card opens, curtains part), names on the last frame ---------- */
   .intro{position:relative;height:100dvh;min-height:560px;max-height:980px;overflow:hidden;
@@ -293,6 +306,8 @@
   @media (prefers-reduced-motion:reduce){
     .reveal,.words .w{opacity:1;transform:none;transition:none}
     .tap,.scroll-hint svg{animation:none!important}
+    .seal-ring{animation:none!important;opacity:1;transform:scale(1.08)}
+    .seal-ring.r2{display:none}
   }
 
 </style>
@@ -302,7 +317,8 @@
 <!-- =============== COVER: closed card (tap to open) =============== -->
 <div class="cover" id="cover" role="button" tabindex="0" aria-label="Tap to open the invitation">
   <img src="assets/intro-poster.jpg" alt="Sage linen invitation sealed with a gold R&amp;P wax seal">
-  <div class="tap">Tap to open</div>
+  <span class="seal-ring" aria-hidden="true"></span><span class="seal-ring r2" aria-hidden="true"></span>
+  <div class="tap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A5.5 5.5 0 0 1 12.5 20H11a5 5 0 0 1-4-2l-2.6-3.5a1.5 1.5 0 0 1 2.3-1.9L9 14.5"/></svg>Tap the seal to open</div>
 </div>
 
 <audio id="bgm" src="assets/music.m4a" preload="auto" loop></audio>
