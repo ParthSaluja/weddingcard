@@ -127,11 +127,11 @@
   .swans .person{font-family:var(--script);font-weight:400;font-size:clamp(1.95rem,8.8vw,2.4rem);color:var(--sage-deep);line-height:1.15}
   .swans .amp{font-style:italic;font-size:1.7rem;font-weight:600;color:#8f6d3c;line-height:1;margin:6px 0}
   .swans .rule{margin:26px auto 12px}
-  .swans .when-date{font-size:1.12rem;font-weight:600;color:var(--ink);letter-spacing:.02em}
+  .swans .when-date{font-size:1.12rem;font-weight:600;color:var(--ink);letter-spacing:.02em;line-height:1.6}
   .swans .when-city{margin-top:4px}
 
   /* ---------- countdown ---------- */
-  .countdown{background:url(assets/countdown-frame.webp) center top/100% auto no-repeat;aspect-ratio:1072/1920;
+  .countdown{text-align:center;background:url(assets/countdown-frame.webp) center top/100% auto no-repeat;aspect-ratio:1072/1920;
     display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px}
   .countdown .t-label{margin-top:-6%}
   .countdown .h-section{margin-top:0}
@@ -512,6 +512,13 @@ const ALIGARH_FAMILIES = `<img class="divider reveal" src="assets/rosebud-divide
     <div class="reveal"><h4>With best compliments from</h4><p>Prateek, Shivangi, Palak,<br>Shobhit, Shaurya, Siddi</p></div>
   </div>`;
 const ALIGARH_RSVP = ["Shailesh Kumar Gupta", "Vinod Gupta", "Pramod Gupta"];
+const ALL_FAMILIES = `<img class="divider reveal" src="assets/rosebud-divider.webp" alt="" loading="lazy">
+  <div class="fam"><div class="who reveal">Rishika</div>
+    <p class="reveal">D/o Mrs.&nbsp;Vinita&nbsp;Gupta &amp; Mr.&nbsp;Santosh&nbsp;Kumar&nbsp;Gupta</p>
+    <p class="res reveal">R/o B-59, Ramesh Vihar Colony, Aligarh</p></div>
+  <div class="fam"><div class="who reveal">Parth</div>
+    <p class="reveal">S/o Mrs.&nbsp;Renu&nbsp;Saluja &amp; Mr.&nbsp;Praveen&nbsp;Saluja</p>
+    <p class="res reveal">R/o D-112, Ajay Enclave, New Delhi</p></div>`;
 
 /* ================= EDIT YOUR DETAILS HERE ================= */
 const CONFIG = {
@@ -545,16 +552,15 @@ const CONFIG = {
     "aligarh": { label: "Aligarh · Sagan", events: ["sagan"], when: "17 January 2027<br>Aligarh", hero: "January 17, 2027",
           footer: "17 January 2027 · Aligarh", countdown: "sagan", lead: "to celebrate the Sagan ceremony of",
           invite: aligarhInvite("Sunday, 17 January 2027", "Aligarh"), families: ALIGARH_FAMILIES,
-          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a" },
+          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a", noTenYears: true, noStory: true },
     "aligarh-wedding": { label: "Aligarh Sagan + Delhi Wedding", events: ["sagan", "wedding"], when: "17 &amp; 26 January 2027<br>Aligarh · Delhi",
           hero: "17 &amp; 26 January 2027", footer: "17 January · Aligarh  ·  26 January · Delhi", countdown: "sagan", lead: "to celebrate the wedding of",
           invite: aligarhInvite("17 January 2027 · Aligarh", "26 January 2027 · Delhi", true), families: ALIGARH_FAMILIES,
-          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a" },
+          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a", noTenYears: true, noStory: true },
     "all": { label: "All three · Sagan + Cocktail + Wedding", events: ["sagan", "cocktail", "wedding"],
-          when: "17 January 2027 · Aligarh<br>25 &amp; 26 January 2027 · Delhi", hero: "17, 25 &amp; 26 January 2027",
-          footer: "17 January · Aligarh  ·  25 & 26 January · Delhi", countdown: "sagan", lead: "to celebrate the wedding of",
-          invite: aligarhInvite("17 January 2027 · Aligarh", "25 &amp; 26 January 2027 · Delhi", true), families: ALIGARH_FAMILIES,
-          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a" },
+          dateLines: ["17 January 2027 · Aligarh", "25 &amp; 26 January 2027 · Delhi"], hero: "17, 25 &amp; 26 January 2027",
+          footer: "17 January · Aligarh  ·  25 & 26 January · Delhi", countdown: "sagan", cdLabel: "Wedding Ceremony",
+          lead: "to celebrate the wedding of", families: ALL_FAMILIES, music: "assets/music-sagan.m4a" },
   },
   aliases: { cw: "delhi", c: "cocktail", w: "wedding", s: "aligarh", sw: "aligarh-wedding", scw: "all" },
 };
@@ -599,7 +605,11 @@ const inviteKey = (params.get("invite") || params.get("g") || "delhi").toLowerCa
 const GROUP = CONFIG.groups[CONFIG.aliases[inviteKey] || inviteKey] || CONFIG.groups.delhi;
 const EVENTS = GROUP.events.map(k => ({ key: k, ...CONFIG.events[k] }));
 document.getElementById("hero-date").innerHTML = GROUP.hero;
-{ const [d, c] = GROUP.when.split("<br>"); document.getElementById("invite-date").innerHTML = d; document.getElementById("invite-city").innerHTML = c || ""; }
+if (GROUP.dateLines) {                                     // several events: one semibold line per date + place
+  document.getElementById("invite-date").innerHTML = GROUP.dateLines.join("<br>");
+  document.getElementById("invite-city").remove();
+} else { const [d, c] = GROUP.when.split("<br>"); document.getElementById("invite-date").innerHTML = d; document.getElementById("invite-city").innerHTML = c || ""; }
+if (GROUP.noStory) { document.querySelector(".story").remove(); }
 document.getElementById("invite-lead").textContent = GROUP.lead;
 if (GROUP.invite) { const inv = document.querySelector(".swans .inner"); inv.innerHTML = GROUP.invite; inv.classList.add("host-mode"); }
 if (GROUP.families) { const f = document.getElementById("families"); f.innerHTML = GROUP.families; f.hidden = false; }
@@ -673,7 +683,7 @@ EVENTS.forEach(ev => {
   evOpts.insertAdjacentHTML("beforeend", `<label class="opt"><input type="checkbox" name="events" value="${ev.name}" checked><span>${ev.name}</span></label>`);
 });
 if (!EVENTS.some(ev => ev.dress)) document.querySelector(".dress").style.display = "none";
-if (GROUP.events.includes("sagan")) document.querySelector(".ten-years").remove();   // no "10 years" line on Aligarh invites
+if (GROUP.noTenYears) document.querySelector(".ten-years").remove();   // no "10 years" line on the Aligarh / Aligarh+Wedding invites
 { const moods = new Set(EVENTS.map(ev => ev.dress).filter(Boolean)).size, n = ["", "One", "Two", "Three", "Four"];
   const lead = document.getElementById("dc-lead");
   if (moods < 2) lead.style.display = "none";
@@ -682,7 +692,7 @@ if (EVENTS.length === 1) document.getElementById("ev-legend").parentElement.styl
 
 // ---------- countdown ----------
 const cdEv = CONFIG.events[GROUP.countdown];
-if (cdEv) document.getElementById("cd-label").textContent = "Counting down to the " + (GROUP.invite ? "Wedding Ceremony" : cdEv.name);
+if (cdEv) document.getElementById("cd-label").textContent = "Counting down to the " + (GROUP.cdLabel || (GROUP.invite ? "Wedding Ceremony" : cdEv.name));
 const target = cdEv && cdEv.start ? new Date(cdEv.start).getTime() : null;
 if (!target) document.getElementById("countdown").style.display = "none";
 const pad = n => String(n).padStart(2, "0");
