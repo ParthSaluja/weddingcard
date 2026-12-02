@@ -15,6 +15,7 @@
 <link rel="preload" as="image" href="assets/intro-end.jpg">
 <style>
   :root{
+    --z-raised:2;--z-cover:50;--z-toolbar:100;--z-modal:110;
     --ivory:#f6f1e8;
     --ivory-2:#efe8db;
     --sage:#7f8f74;
@@ -33,7 +34,9 @@
     font-family:var(--serif);color:var(--ink);background:#e7e0d3;
     font-size:20px;line-height:1.55;font-weight:500;-webkit-font-smoothing:antialiased;
   }
-  body.locked{overflow:hidden;height:100svh}
+  body.locked{overflow:hidden;height:100dvh}
+  h1,h2,h3,.h-section,.ev-name{text-wrap:balance}
+  p,li,.lead,.ev-venue{text-wrap:pretty}
   img{display:block;max-width:100%;height:auto}
   .page{max-width:480px;margin:0 auto;background:var(--ivory);overflow-x:clip;position:relative;
     box-shadow:0 0 60px rgba(60,50,30,.12)}
@@ -56,17 +59,17 @@
   .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
 
   /* ---------- cover: still of the closed card (first frame of the video) ---------- */
-  .cover{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;cursor:pointer;background:#e7e0d3;
+  .cover{position:fixed;inset:0;z-index:var(--z-cover);display:flex;justify-content:center;cursor:pointer;background:#e7e0d3;
     transition:opacity .35s ease;-webkit-tap-highlight-color:transparent}
   .cover img{width:100%;max-width:480px;height:100%;object-fit:cover}
   .cover.open{opacity:0;pointer-events:none}
   .cover.gone{display:none}
-  .tap{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:rgba(255,255,255,.92);pointer-events:none;
+  .tap{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.92);pointer-events:none;
     font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.4);animation:breathe 2.8s ease-in-out infinite}
   @keyframes breathe{50%{opacity:.5}}
 
   /* ---------- hero: intro video (card opens, curtains part), names on the last frame ---------- */
-  .intro{position:relative;height:100svh;min-height:560px;max-height:980px;overflow:hidden;
+  .intro{position:relative;height:100dvh;min-height:560px;max-height:980px;overflow:hidden;
     background:#efe6d8 url(assets/intro-end.jpg) center/cover no-repeat}
   .intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .intro.skip video{display:none}
@@ -77,10 +80,12 @@
   .intro .names{font-family:var(--script);color:#3f4b40;font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.15;margin-top:10px}
   .intro .amp{color:var(--rose);font-size:.75em}
   .intro .date{margin-top:10px;letter-spacing:.2em;font-size:1rem;font-weight:600;color:#4f5b52}
-  .scroll-hint{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);color:var(--sage-deep);
-    font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;opacity:0;transition:opacity 1s 1s;z-index:2}
-  .intro.revealed .scroll-hint{opacity:.75;animation:nudge 2.2s 2s ease-in-out infinite}
-  @keyframes nudge{50%{transform:translate(-50%,5px)}}
+  .scroll-hint{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:var(--z-raised);display:flex;flex-direction:column;align-items:center;gap:2px;
+    color:var(--sage-deep);font-size:.72rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity .6s ease-out;pointer-events:none}
+  .scroll-hint svg{width:26px;height:26px}
+  .intro.done .scroll-hint{opacity:.9}
+  .intro.done.onscreen .scroll-hint svg{animation:nudge 1.6s ease-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 
   /* ---------- invitation on the swans panel (9-slice so the text band can grow a little) ---------- */
   .swans{--s:calc(min(100vw,480px) / 1034)}
@@ -112,6 +117,12 @@
     padding:12px 16px;border:1px solid var(--sage-deep);color:var(--sage-deep);background:rgba(251,248,241,.75);border-radius:999px;text-decoration:none;cursor:pointer}
   .btn.solid{background:var(--sage-deep);color:#fbf8f1;border-color:var(--sage-deep)}
 
+  /* ---------- the 10 years line ---------- */
+  .ten-years{padding:20px 32px 56px}
+  .ten-years .ty-1{font-size:1.25rem;font-style:italic;color:var(--ink)}
+  .ten-years .ty-num{font-family:var(--script);font-size:clamp(3.4rem,16vw,4.4rem);line-height:1.1;color:var(--rose)}
+  .ten-years .ty-2{font-size:clamp(1.35rem,6vw,1.6rem);font-weight:600;color:var(--sage-deep);line-height:1.3}
+
   /* ---------- event in the embroidered scroll frame (format of the demo's "Ceremony & Reception") ---------- */
   .ev-frame{--s:calc(min(100vw,480px) / 1072);padding-top:24px}
   .frame{border-style:solid;
@@ -131,7 +142,7 @@
   .hang{display:block;width:100%;margin-top:-2px;pointer-events:none}
 
   /* ---------- event inside the floral arch (larger, full screen) ---------- */
-  .ev-arch{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:9% 0;overflow:hidden}
+  .ev-arch{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:9% 0;overflow:hidden}
   .arch-box{position:relative;width:100%;aspect-ratio:1072/1920}
   .arch-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:auto}
   .arch-in{position:absolute;left:16%;right:16%;top:31%;bottom:4%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -149,7 +160,8 @@
   .on-art .btn{text-shadow:none}
 
   /* ---------- dress code ---------- */
-  .dress{padding:40px 28px 64px}
+  .dress{padding:24px 28px 64px}
+  .dress .hang{width:calc(100% + 56px);max-width:none;margin:0 -28px 6px}
   .dress .h-section{font-size:clamp(2.4rem,11vw,3rem)}
   .dress .guests{width:100%;margin-top:22px}
   .dc-list{list-style:none;margin:22px auto 0;max-width:360px}
@@ -159,12 +171,12 @@
   body.edit .reveal{opacity:1!important;transform:none!important}
   body.edit [data-edit]{outline:1px dashed rgba(77,91,71,.55);outline-offset:2px;cursor:grab}
   body.edit [data-edit].sel{outline:2px solid #c0392b;touch-action:none;cursor:grabbing}
-  .edit-bar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:100;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;
+  .edit-bar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:var(--z-toolbar);display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;
     width:min(96vw,470px);padding:8px;background:rgba(40,44,38,.94);color:#fff;border-radius:14px;font:600 13px/1.2 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
   .edit-bar .nm{flex:1 1 100%;text-align:center;opacity:.9;font-weight:500}
   .edit-bar button{font:inherit;background:#fff;color:#222;border:0;border-radius:9px;padding:8px 10px;cursor:pointer}
   .edit-bar button.pri{background:#c9a96e;color:#1d1d1d}
-  .edit-out{position:fixed;inset:10% 6%;z-index:101;background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;font:13px system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .edit-out{position:fixed;inset:10% 6%;z-index:var(--z-modal);background:#fff;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;font:13px system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)}
   .edit-out textarea{flex:1;font:12px/1.4 ui-monospace,monospace}
 
   /* ---------- story ---------- */
@@ -211,7 +223,7 @@
   @media (min-width:600px){ body{background:#e3dccd} }
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
-    .tap,.scroll-hint{animation:none}
+    .tap,.scroll-hint svg{animation:none!important}
   }
 
 </style>
@@ -234,7 +246,7 @@
       <div class="names"><span data-bind="bride">Rishika</span><br><span class="amp">&amp;</span> <span data-bind="groom">Parth</span></div>
       <div class="date" id="hero-date">January 26, 2027</div>
     </div>
-    <div class="scroll-hint">Scroll ⌄</div>
+    <div class="scroll-hint" aria-hidden="true">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
   </section>
 
   <!-- =============== INVITATION (swans panel) =============== -->
@@ -265,12 +277,19 @@
     </div>
   </section>
 
+  <!-- =============== THE 10 YEARS LINE =============== -->
+  <section class="ten-years center" aria-label="Our story in one line">
+    <p class="ty-1 reveal">Our pre-wedding phase lasted</p>
+    <p class="ty-num reveal d1">10 years</p>
+    <p class="ty-2 reveal d2">Now it's time we get married.</p>
+  </section>
+
   <!-- =============== EVENTS (built from CONFIG, filtered by the guest's link) =============== -->
   <div id="events"></div>
 
   <!-- =============== DRESS CODE =============== -->
   <section class="dress center">
-    <img class="divider reveal" src="assets/rosebud-divider.webp" alt="" loading="lazy" style="margin-bottom:30px">
+    <img class="hang" src="assets/wisteria-curtain.webp" alt="" loading="lazy">
     <div data-edit="dress-head">
       <h2 class="h-section reveal">Dress Code</h2>
       <div class="rule"></div>
@@ -397,20 +416,23 @@ let opened = false, revealed = false;
 function reveal(){
   if (revealed) return; revealed = true;
   intro.classList.add("revealed");
-  setTimeout(() => { document.body.classList.remove("locked"); observeReveals(); }, 900);
+  observeReveals();
 }
-function skipToEnd(){ intro.classList.add("skip"); reveal(); }
+function finish(){ intro.classList.add("done"); }                      // video over: show the scroll nudge
+function skipToEnd(){ intro.classList.add("skip"); reveal(); finish(); }
 function openInvite(instant){
   if (opened) return; opened = true;
   cover.classList.add("open");
+  document.body.classList.remove("locked");                          // guests can scroll while the intro plays
   setTimeout(() => cover.classList.add("gone"), 400);
   if (instant === true) return skipToEnd();
   const p = vid.play();
   if (p && p.catch) p.catch(skipToEnd);                       // if the browser refuses to play, jump to the final scene
-  setTimeout(reveal, 12000);                                  // safety net
+  setTimeout(() => { reveal(); finish(); }, 12000);           // safety net
 }
 vid.addEventListener("timeupdate", () => { if (vid.duration && vid.currentTime > vid.duration - 1.1) reveal(); });
-vid.addEventListener("ended", reveal);
+vid.addEventListener("ended", () => { reveal(); finish(); });
+new IntersectionObserver(([e]) => intro.classList.toggle("onscreen", e.isIntersecting)).observe(intro);   // pause the nudge off-screen
 vid.addEventListener("error", () => { if (opened) skipToEnd(); });
 cover.addEventListener("click", () => openInvite());
 cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
@@ -455,7 +477,6 @@ function frameEvent(ev){
         ${cal ? `<a class="fr-link" href="${cal}" target="_blank" rel="noopener">${CAL}Add to Calendar</a>` : ""}
       </div>
     </div></div>
-    <img class="hang" src="assets/wisteria-curtain.webp" alt="" loading="lazy">
   </section>`;
 }
 function archEvent(ev){
@@ -547,7 +568,7 @@ if (EDIT) {
   document.body.classList.add("edit");
   const bar = document.createElement("div"); bar.className = "edit-bar";
   bar.innerHTML = `<div class="nm">Edit mode: tap an outlined item, then drag it</div>
-    <button data-a="smaller">A−</button><button data-a="bigger">A+</button>
+    <button data-a="smaller" aria-label="Make smaller">A−</button><button data-a="bigger" aria-label="Make bigger">A+</button>
     <button data-a="reset">Reset item</button><button data-a="copy" class="pri">Copy layout</button>
     <button data-a="clear">Reset all</button>`;
   document.body.appendChild(bar);
