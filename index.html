@@ -461,6 +461,31 @@
 </main>
 
 <script>
+// wording and names from the printed Aligarh card
+function aligarhInvite(line1, line2, twoDates){
+  return `<p class="host reveal">Mrs.&nbsp;Vinita&nbsp;Gupta &amp; Mr.&nbsp;Santosh&nbsp;Kumar&nbsp;Gupta</p>
+    <p class="lead small reveal">request the pleasure of your gracious presence on the auspicious occasion of the</p>
+    <p class="occasion reveal">Wedding Ceremony</p>
+    <p class="lead small reveal">of their daughter</p>
+    <div class="names-block"><div class="first reveal">Rishika</div><div class="with reveal">with</div><div class="first reveal">Parth</div></div>
+    <div class="rule reveal"></div>
+    ${twoDates
+      ? `<p class="t-date reveal">${line1}</p><p class="t-date reveal" style="margin-top:4px">${line2}</p>`
+      : `<p class="t-date reveal">${line1}</p><p class="eyebrow reveal" style="margin-top:4px">${line2}</p>`}`;
+}
+const ALIGARH_FAMILIES = `<img class="divider reveal" src="assets/rosebud-divider.webp" alt="" loading="lazy">
+  <div class="fam"><div class="who reveal">Rishika</div>
+    <p class="reveal">Grand D/o Mrs.&nbsp;Rajeshwari&nbsp;Gupta &amp; Mr.&nbsp;R.K.&nbsp;Gupta</p>
+    <p class="res reveal">R/o B-59, Ramesh Vihar Colony, Aligarh</p></div>
+  <div class="fam"><div class="who reveal">Parth</div>
+    <p class="reveal">S/o Mrs.&nbsp;Renu&nbsp;Saluja &amp; Mr.&nbsp;Praveen&nbsp;Saluja</p>
+    <p class="res reveal">R/o Ashok Nagar, New Delhi</p></div>
+  <div class="credits">
+    <div class="reveal"><h4>Welcome by</h4><p>Sangeeta–Vinod Gupta<br>Poonam–Shailesh Gupta</p></div>
+    <div class="reveal"><h4>With best compliments from</h4><p>Prateek, Shivangi, Palak,<br>Shobhit, Shaurya, Siddi</p></div>
+  </div>`;
+const ALIGARH_RSVP = ["Shailesh Kumar Gupta", "Vinod Gupta", "Pramod Gupta"];
+
 /* ================= EDIT YOUR DETAILS HERE ================= */
 const CONFIG = {
   bride: "Rishika", groom: "Parth",
@@ -477,41 +502,29 @@ const CONFIG = {
       start: "2027-01-26T11:00:00+05:30", hours: 8, dress: "Regal & traditional Indian" },
     sagan: { name: "Sagan", title: "The<br>Sagan", style: "frame", icon: null,
       day: "Sunday", date: "17 January 2027", timeLine: "Dinner · 7:00 PM onwards", time: "7:00 PM onwards",
-      venue: "Ekta Farm's", address: "Padiyawali, Opp. DPS Junior Wing, Agra Road", city: "Aligarh",
-      map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Ekta Farm's, Padiyawali, Opp. DPS Junior Wing, Agra Road, Aligarh"),
+      venue: "Ekta Farms", address: "Padiyawali, Opp. DPS Junior Wing, Agra Road", city: "Aligarh",
+      map: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Ekta Farms, Padiyawali, Opp. DPS Junior Wing, Agra Road, Aligarh"),
       start: "2027-01-17T19:00:00+05:30", hours: 4, dress: "" },
   },
-  // which events each guest link shows:  …/weddingcard/?g=c  etc.  (no ?g = both Delhi events)
+  // Guest links (readable):  …/weddingcard/?invite=cocktail   (no ?invite = Delhi cocktail + wedding)
+  //   delhi · cocktail · wedding · aligarh · aligarh-wedding      (old ?g=cw / c / s still work)
   groups: {
-    cw: { label: "Delhi · Cocktail + Wedding", events: ["cocktail", "wedding"], when: "25 &amp; 26 January 2027<br>Delhi", hero: "January 26, 2027",
+    "delhi": { label: "Delhi · Cocktail + Wedding", events: ["cocktail", "wedding"], when: "25 &amp; 26 January 2027<br>Delhi", hero: "January 26, 2027",
           footer: "25 · 26 January 2027 · Delhi", countdown: "wedding", lead: "to celebrate the wedding of" },
-    c:  { label: "Delhi · Cocktail", events: ["cocktail"], music: "assets/music-cocktail.m4a", when: "25 January 2027<br>Delhi", hero: "January 25, 2027",
+    "cocktail": { label: "Delhi · Cocktail", events: ["cocktail"], music: "assets/music-cocktail.m4a", when: "25 January 2027<br>Delhi", hero: "January 25, 2027",
           footer: "25 January 2027 · Delhi", countdown: "cocktail", lead: "to celebrate the wedding of" },
-    s:  { label: "Aligarh · Sagan", events: ["sagan"], when: "17 January 2027<br>Aligarh", hero: "January 17, 2027",
+    "wedding": { label: "Delhi · Wedding", events: ["wedding"], when: "26 January 2027<br>Delhi", hero: "January 26, 2027",
+          footer: "26 January 2027 · Delhi", countdown: "wedding", lead: "to celebrate the wedding of" },
+    "aligarh": { label: "Aligarh · Sagan", events: ["sagan"], when: "17 January 2027<br>Aligarh", hero: "January 17, 2027",
           footer: "17 January 2027 · Aligarh", countdown: "sagan", lead: "to celebrate the Sagan ceremony of",
-          // wording and names from the printed Aligarh card
-          invite: `<p class="host reveal">Mrs.&nbsp;Vinita&nbsp;Gupta &amp; Mr.&nbsp;Santosh&nbsp;Kumar&nbsp;Gupta</p>
-                   <p class="lead small reveal">request the pleasure of your gracious presence on the auspicious occasion of the</p>
-                   <p class="occasion reveal">Wedding Ceremony</p>
-                   <p class="lead small reveal">of their daughter</p>
-                   <div class="names-block"><div class="first reveal">Rishika</div><div class="with reveal">with</div><div class="first reveal">Parth</div></div>
-                   <div class="rule reveal"></div>
-                   <p class="t-date reveal">Sunday, 17 January 2027</p>
-                   <p class="eyebrow reveal" style="margin-top:4px">Aligarh</p>`,
-          families: `<img class="divider reveal" src="assets/rosebud-divider.webp" alt="" loading="lazy">
-                   <div class="fam"><div class="who reveal">Rishika</div>
-                     <p class="reveal">Grand D/o Mrs.&nbsp;Rajeshwari&nbsp;Gupta &amp; Mr.&nbsp;R.K.&nbsp;Gupta</p>
-                     <p class="res reveal">R/o B-59, Ramesh Vihar Colony, Aligarh</p></div>
-                   <div class="fam"><div class="who reveal">Parth</div>
-                     <p class="reveal">S/o Mrs.&nbsp;Renu&nbsp;Saluja &amp; Mr.&nbsp;Praveen&nbsp;Saluja</p>
-                     <p class="res reveal">R/o Ashok Nagar, New Delhi</p></div>
-                   <div class="credits">
-                     <div class="reveal"><h4>Welcome by</h4><p>Sangeeta–Vinod Gupta<br>Poonam–Shailesh Gupta</p></div>
-                     <div class="reveal"><h4>With best compliments from</h4><p>Prateek, Shivangi, Palak,<br>Shobhit, Shaurya, Siddi</p></div>
-                   </div>`,
-          rsvpContacts: ["Shailesh Kumar Gupta", "Vinod Gupta", "Pramod Gupta"],
-          music: "assets/music-sagan.m4a" },
+          invite: aligarhInvite("Sunday, 17 January 2027", "Aligarh"), families: ALIGARH_FAMILIES,
+          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a" },
+    "aligarh-wedding": { label: "Aligarh Sagan + Delhi Wedding", events: ["sagan", "wedding"], when: "17 &amp; 26 January 2027<br>Aligarh · Delhi",
+          hero: "17 &amp; 26 January 2027", footer: "17 January · Aligarh  ·  26 January · Delhi", countdown: "sagan", lead: "to celebrate the wedding of",
+          invite: aligarhInvite("17 January 2027 · Aligarh", "26 January 2027 · Delhi", true), families: ALIGARH_FAMILIES,
+          rsvpContacts: ALIGARH_RSVP, music: "assets/music-sagan.m4a" },
   },
+  aliases: { cw: "delhi", c: "cocktail", w: "wedding", s: "aligarh", sw: "aligarh-wedding" },
 };
 // Layout fine-tuning saved from edit mode (open the site with ?edit, adjust, press "Copy layout", paste here)
 const LAYOUT = {"wedding-arch": {"x": 0, "y": 0, "s": 1.12}};
@@ -550,9 +563,10 @@ cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ")
 
 // ---------- which guest is this? ----------
 const params = new URLSearchParams(location.search);
-const GROUP = CONFIG.groups[params.get("g")] || CONFIG.groups.cw;
+const inviteKey = (params.get("invite") || params.get("g") || "delhi").toLowerCase();
+const GROUP = CONFIG.groups[CONFIG.aliases[inviteKey] || inviteKey] || CONFIG.groups.delhi;
 const EVENTS = GROUP.events.map(k => ({ key: k, ...CONFIG.events[k] }));
-document.getElementById("hero-date").textContent = GROUP.hero;
+document.getElementById("hero-date").innerHTML = GROUP.hero;
 { const [d, c] = GROUP.when.split("<br>"); document.getElementById("invite-date").innerHTML = d; document.getElementById("invite-city").innerHTML = c || ""; }
 document.getElementById("invite-lead").textContent = GROUP.lead;
 if (GROUP.invite) { const inv = document.querySelector(".swans .inner"); inv.innerHTML = GROUP.invite; inv.classList.add("host-mode"); }
@@ -627,10 +641,8 @@ EVENTS.forEach(ev => {
   evOpts.insertAdjacentHTML("beforeend", `<label class="opt"><input type="checkbox" name="events" value="${ev.name}" checked><span>${ev.name}</span></label>`);
 });
 if (!EVENTS.some(ev => ev.dress)) document.querySelector(".dress").style.display = "none";
-if (EVENTS.length === 1) {
-  document.getElementById("dc-lead").style.display = "none";
-  document.getElementById("ev-legend").parentElement.style.display = "none";
-}
+if (EVENTS.filter(ev => ev.dress).length < 2) document.getElementById("dc-lead").style.display = "none";
+if (EVENTS.length === 1) document.getElementById("ev-legend").parentElement.style.display = "none";
 
 // ---------- countdown ----------
 const cdEv = CONFIG.events[GROUP.countdown];
